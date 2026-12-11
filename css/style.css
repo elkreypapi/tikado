@@ -66,9 +66,10 @@ p{color:var(--muted);max-width:46ch}
 .links a{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:500;color:var(--muted);transition:color .3s}
 .links a:hover,.links a.active{color:var(--ink)}
 .nav-actions{display:flex;justify-content:flex-end;align-items:center;gap:18px}
-.basket{font-size:11px;letter-spacing:.2em;text-transform:uppercase;font-weight:600}
-.basket span{color:var(--muted)}
-.basket b{font-weight:600;color:var(--green)}
+.basket svg{width:28px;height:28px}
+.basket{position:relative;display:grid;place-items:center;width:44px;height:44px;transition:color .3s}
+.basket:hover{color:var(--green)}
+.basket b{position:absolute;right:-2px;top:0;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:var(--green);color:#fff;font-size:10px;font-weight:600;line-height:17px;text-align:center;letter-spacing:0}
 .basket.bump b{display:inline-block;animation:bump .5s var(--ease)}
 @keyframes bump{40%{transform:translateY(-4px)}}
 .burger{display:none;width:34px;height:34px;position:relative}
