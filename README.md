@@ -11,7 +11,7 @@ python3 -m http.server 8000
 - `index.html` — la page
 - `css/style.css` — styles, palette et scènes 3D
 - `js/catalog.js` — le catalogue (une ligne par article)
-- `js/main.js` — parallaxe, défilé 3D, boutique, sélection, Cercle, votes
+- `js/main.js` — défilé 3D, pile des univers, collection, galerie en profondeur, sélection
 - `assets/products/` — photos produits (`thumb/` = vignettes 640 px)
 
 ## Ajouter ou modifier un article
@@ -24,6 +24,5 @@ Univers disponibles : `robes`, `ensembles`, `tops`, `homme`, `sacs`, `lingerie`.
 ## À brancher avant l'ouverture
 
 - Les prix : le site affiche « Prix à confirmer » pour chaque article.
-- La sélection et le vote sont mémorisés dans le navigateur du visiteur (`localStorage`) ; aucun serveur ne les reçoit pour l'instant.
-- Les paliers du simulateur TIKADO Cercle (`TIERS` dans `js/main.js`) sont des valeurs d'exemple.
+- La sélection est mémorisée dans le navigateur du visiteur (`localStorage`) ; aucun serveur ne la reçoit pour l'instant.
 - Coordonnées, conditions de vente et livraison dans le pied de page.

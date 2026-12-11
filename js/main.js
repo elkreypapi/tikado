@@ -149,39 +149,67 @@
   }
 
   /* ==========================================================
-     Univers (catégories)
+     Univers : index + pile de cartes 3D
      ========================================================== */
   const counts = CATALOG.reduce((m, p) => (m[p.cat] = (m[p.cat] || 0) + 1, m), {});
-  const catsEl = $('#cats'), peek = $('#peek');
-  catsEl.innerHTML = Object.entries(CATS).map(([key, c], i) => `
+  const catKeys = Object.keys(CATS), NC = catKeys.length;
+  const catsEl = $('#cats'), deck = $('#deck'), deckStage = $('#deckStage');
+  catsEl.innerHTML = catKeys.map((key, i) => `
     <button class="cat reveal" type="button" data-cat="${key}" data-i="${i}" style="--d:${i * 0.05}s">
       <span class="cat-num">0${i + 1}</span>
-      <h3>${c.label}</h3>
+      <h3>${CATS[key].label}</h3>
       <span class="cat-count">${counts[key] || 0} pièces</span>
       <span class="cat-arrow" aria-hidden="true">→</span>
-      <img class="cat-thumb" src="${thumb(c.cover)}" alt="" loading="lazy">
     </button>`).join('');
-  peek.innerHTML = '<div class="peek-inner">' + Object.values(CATS).map(c => `<img src="${thumb(c.cover)}" alt="" loading="lazy">`).join('') + '</div>';
-  const peekImgs = $$('img', peek), peekInner = $('.peek-inner', peek);
-  const peekPos = { x: 0, y: 0, tx: 0, ty: 0, on: false };
-  if (canHover) {
-    catsEl.addEventListener('pointermove', e => {
-      const c = e.target.closest('.cat');
-      peekPos.tx = e.clientX; peekPos.ty = e.clientY;
-      if (!peekPos.on) { peekPos.x = peekPos.tx; peekPos.y = peekPos.ty; }
-      peekPos.on = !!c;
-      peek.classList.toggle('on', !!c);
-      if (c) peekImgs.forEach((im, i) => im.classList.toggle('on', i === +c.dataset.i));
+  deck.innerHTML = catKeys.map((key, i) => `
+    <button class="deck-card" type="button" data-cat="${key}" data-i="${i}" aria-label="${CATS[key].label} : voir les ${counts[key] || 0} pièces">
+      <img src="${img(CATS[key].cover)}" alt="" loading="lazy" draggable="false">
+      <span class="deck-cap"><small>0${i + 1} / 0${NC}</small><b>${CATS[key].label}</b><i>Voir les ${counts[key] || 0} pièces →</i></span>
+    </button>`).join('');
+  const catBtns = $$('.cat', catsEl), deckCards = $$('.deck-card', deck);
+  const deckState = { active: 0, touched: 0, x: 0, y: 0, tx: 0, ty: 0 };
+  function setDeck(i, user) {
+    deckState.active = i;
+    if (user) deckState.touched = performance.now();
+    deckCards.forEach((c, n) => {
+      const k = (n - i + NC) % NC;
+      c.style.setProperty('--k', k);
+      c.classList.toggle('front', k === 0);
+      c.tabIndex = k === 0 ? 0 : -1;
     });
-    catsEl.addEventListener('pointerleave', () => { peekPos.on = false; peek.classList.remove('on'); });
-    addEventListener('scroll', () => { if (peekPos.on) { peekPos.on = false; peek.classList.remove('on'); } }, { passive: true });
+    catBtns.forEach((b, n) => b.classList.toggle('active', n === i));
   }
+  function goCat(key) {
+    setFilter(key);
+    $('#boutique').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  }
+  setDeck(0);
+  if (canHover) catsEl.addEventListener('pointerover', e => { const c = e.target.closest('.cat'); if (c && +c.dataset.i !== deckState.active) setDeck(+c.dataset.i, true); });
+  catsEl.addEventListener('focusin', e => { const c = e.target.closest('.cat'); if (c && canHover) setDeck(+c.dataset.i, true); });
   catsEl.addEventListener('click', e => {
     const c = e.target.closest('.cat'); if (!c) return;
-    peek.classList.remove('on'); peekPos.on = false;
-    setFilter(c.dataset.cat);
-    $('#boutique').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+    const i = +c.dataset.i;
+    if (canHover || i === deckState.active) goCat(c.dataset.cat); else setDeck(i, true);   // tactile : 1er appui = montrer, 2e = ouvrir
   });
+  deck.addEventListener('click', e => {
+    const c = e.target.closest('.deck-card'); if (!c) return;
+    const i = +c.dataset.i;
+    if (i === deckState.active) goCat(c.dataset.cat); else setDeck(i, true);
+  });
+  if (canHover) {
+    deckStage.addEventListener('pointermove', e => {
+      const r = deckStage.getBoundingClientRect();
+      deckState.tx = ((e.clientX - r.left) / r.width - .5) * 2;
+      deckState.ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    });
+    deckStage.addEventListener('pointerleave', () => { deckState.tx = deckState.ty = 0; });
+  }
+  // la pile se feuillette seule tant que personne n'y touche
+  if (!reduced) setInterval(() => {
+    const r = deckStage.getBoundingClientRect();
+    if (document.hidden || r.bottom < 0 || r.top > innerHeight || performance.now() - deckState.touched < 7000) return;
+    setDeck((deckState.active + 1) % NC);
+  }, 3400);
 
   /* ==========================================================
      Boutique : filtres + grille paginée
@@ -244,7 +272,7 @@
   const RING_IDS = ['robes-46', 'sacs-20', 'robes-37', 'homme-02', 'robes-21', 'sacs-18', 'ensembles-03', 'robes-40', 'tops-09', 'robes-03', 'sacs-09', 'robes-28'].filter(id => byId[id]);
   const defile = $('#defile'), ringStage = $('#ringStage'), ring = $('#ring');
   const N = RING_IDS.length, STEP = 360 / N;
-  ring.innerHTML = RING_IDS.map((id, i) => `<button class="ring-item" type="button" data-quick="${id}" style="--a:${i * STEP}deg" aria-label="${esc(byId[id].name)}"><img src="${img(id)}" alt="" loading="lazy" draggable="false"></button>`).join('');
+  ring.innerHTML = RING_IDS.map((id, i) => `<button class="ring-item" type="button" data-quick="${id}" style="--a:${i * STEP}deg" aria-label="${esc(byId[id].name)}"><img src="${img(id)}" alt="" draggable="false"></button>`).join('');
   const ringItems = $$('.ring-item', ring);
   const ringState = { cur: 0, offset: 0, progress: 0, lastMove: 0, front: -1, rad: 500, dragging: false, moved: 0 };
 
@@ -296,7 +324,7 @@
     // aimantation douce sur la pièce la plus proche une fois le mouvement terminé
     if (!ringState.dragging && now - ringState.lastMove > 260) target = Math.round(target / STEP) * STEP;
     ringState.cur = reduced ? target : lerp(ringState.cur, target, 0.09);
-    ring.style.transform = `translateZ(${-ringState.rad}px) rotateX(-3deg) rotateY(${(-ringState.cur).toFixed(3)}deg)`;
+    ring.style.transform = `translateZ(${-ringState.rad}px) rotateX(${(-3 - ringPtr.y * 3).toFixed(2)}deg) rotateY(${(-ringState.cur + ringPtr.x * 5).toFixed(3)}deg)`;
     const front = ((Math.round(ringState.cur / STEP) % N) + N) % N;
     ringItems.forEach((it, i) => {
       const a = (i * STEP - ringState.cur) * Math.PI / 180;
@@ -317,57 +345,54 @@
   let lastScrollY = scrollY;
 
   /* ==========================================================
-     Cercle : simulateur d'achat groupé
+     Galerie : traversée en profondeur
      ========================================================== */
-  const TIERS = [[1, 1450], [10, 1350], [20, 1200], [30, 1100]];
-  const fmt = n => n.toLocaleString('fr-FR').replace(/ /g, ' ') + ' HTG';
-  const qty = $('#qty'), dots = $('#dots');
-  dots.innerHTML = Array.from({ length: 30 }, (_, i) => `<i style="--i:${i}"${TIERS.some(t => t[0] === i + 1) ? ' class="tier"' : ''}></i>`).join('');
-  const dotEls = $$('i', dots);
-  function updateCercle() {
-    const n = +qty.value;
-    const active = TIERS.filter(t => n >= t[0]).pop(), next = TIERS.find(t => t[0] > n);
-    $('#qtyLabel').textContent = n;
-    $('#price').textContent = fmt(active[1]);
-    const saved = TIERS[0][1] - active[1];
-    $('#save').textContent = saved ? `− ${fmt(saved)}` : '';
-    dotEls.forEach((d, i) => d.classList.toggle('on', i < n));
-    $('#tierBox').innerHTML = TIERS.map(t => `<span class="${t[0] === active[0] ? 'on' : ''}">${t[0]}+<b>${fmt(t[1])}</b></span>`).join('');
-    $('#next').textContent = next ? `Encore ${next[0] - n} commande${next[0] - n > 1 ? 's' : ''} pour atteindre le prochain palier.` : 'Dernier palier atteint : le meilleur prix pour tout le Cercle.';
+  const T_IDS = ['robes-02', 'sacs-02', 'ensembles-17', 'robes-14', 'homme-06', 'robes-53', 'sacs-07', 'tops-04', 'robes-26', 'lingerie-04'].filter(id => byId[id]);
+  const tunnel = $('#galerie'), tunnelStage = $('#tunnelStage'), tunnelWorld = $('#tunnelWorld'), tunnelBar = $('#tunnelBar');
+  const T_GAP = 820, T_END = (T_IDS.length + 1) * T_GAP;
+  tunnelWorld.innerHTML = T_IDS.map((id, i) => `<button class="t-item" type="button" data-quick="${id}" aria-label="Aperçu : ${esc(byId[id].name)}"><img src="${img(id)}" alt="" loading="lazy" draggable="false"><span>${esc(byId[id].name)}<b>${String(i + 1).padStart(2, '0')}</b></span></button>`).join('')
+    + `<blockquote class="t-quote"><small>La philosophie TIKADO</small>Le goût n'a pas besoin <em>d'être un luxe.</em></blockquote>`;
+  const tItems = $$('.t-item', tunnelWorld), tQuote = $('.t-quote', tunnelWorld);
+  const tState = { cam: 0, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0 };
+  tunnelWorld.addEventListener('click', e => { const b = e.target.closest('[data-quick]'); if (b) openQuick(b.dataset.quick); });
+  if (reduced) tunnel.classList.add('flat');
+  else if (canHover) {
+    tunnelStage.addEventListener('pointermove', e => {
+      tState.tx = (e.clientX / innerWidth - .5) * 2; tState.ty = (e.clientY / innerHeight - .5) * 2;
+    });
+    tunnelStage.addEventListener('pointerleave', () => { tState.tx = tState.ty = 0; });
   }
-  qty.addEventListener('input', updateCercle);
-  updateCercle();
+  function sizeTunnel() {
+    tState.w = tunnelStage.clientWidth; tState.h = tunnelStage.clientHeight;
+    tunnelWorld.style.setProperty('--tw', Math.round(clamp(Math.min(tState.w * 0.52, tState.h * 0.42), 150, 330)) + 'px');
+  }
+  function updateTunnel(vh) {
+    const r = tunnel.getBoundingClientRect();
+    const span = r.height - vh;
+    const p = span > 10 ? clamp(-r.top / span) : 0;
+    tunnelBar.style.setProperty('--p', p.toFixed(4));
+    tState.cam = lerp(tState.cam, p * 1.04 * T_END, 0.1);
+    tState.x = lerp(tState.x, tState.tx, 0.06); tState.y = lerp(tState.y, tState.ty, 0.06);
+    tunnelStage.style.setProperty('--mx', tState.x.toFixed(4));
+    tunnelStage.style.setProperty('--my', tState.y.toFixed(4));
+    const spread = tState.w < 700 ? 0.27 : 0.23;
+    tItems.forEach((it, i) => {
+      const side = i % 2 ? 1 : -1;
+      const z = -(i + 1) * T_GAP + tState.cam;
+      const o = clamp((z + 3300) / 1500) * clamp((640 - z) / 380);
+      it.style.opacity = o.toFixed(3);
+      it.style.visibility = o < 0.02 ? 'hidden' : '';
+      if (o < 0.02) return;
+      const x = side * tState.w * spread, y = ((i * 37) % 5 - 2) * tState.h * 0.03;
+      it.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${-side * 13}deg)`;
+    });
+    const qz = Math.min(0, -T_END + tState.cam);
+    tQuote.style.opacity = clamp((qz + 2600) / 1500).toFixed(3);
+    tQuote.style.transform = `translate3d(0,0,${qz.toFixed(1)}px)`;
+  }
 
-  /* ==========================================================
-     Choix : vote (mémorisé sur l'appareil)
-     ========================================================== */
-  const VOTES = [
-    { key: 'sacs', title: 'Sacs et accessoires', text: 'Des modèles utiles et tendance.', img: 'sacs-02' },
-    { key: 'robes', title: 'Robes de soirée', text: 'Les pièces qui font tourner les têtes.', img: 'robes-40' },
-    { key: 'homme', title: 'Essentiels homme', text: 'Les pièces à porter tous les jours.', img: 'homme-04' },
-  ];
-  const voteGrid = $('#voteGrid');
-  let myVote = store.get('tikado:vote', null);
-  function renderVotes() {
-    voteGrid.innerHTML = VOTES.map((v, i) => {
-      const mine = myVote === v.key;
-      return `<div class="vote reveal in${mine ? ' mine' : ''}" style="--d:${i * 0.08}s">
-        <button class="vote-media" type="button" data-vote="${v.key}" tabindex="-1" aria-hidden="true"><img src="${img(v.img)}" alt="" loading="lazy"></button>
-        <div class="vote-body">
-          <div><h3>${v.title}</h3><p>${v.text}</p></div>
-          <button class="tlink" type="button" data-vote="${v.key}" aria-pressed="${mine}">${mine ? 'Ton vote ✓' : 'Voter'}</button>
-        </div></div>`;
-    }).join('');
-  }
-  voteGrid.addEventListener('click', e => {
-    const b = e.target.closest('[data-vote]'); if (!b) return;
-    const changed = myVote && myVote !== b.dataset.vote;
-    if (myVote === b.dataset.vote) return toast('Ton vote est déjà enregistré pour cette famille.');
-    myVote = b.dataset.vote; store.set('tikado:vote', myVote);
-    renderVotes();
-    toast(changed ? 'Vote modifié — merci !' : 'Merci ! Ton vote est enregistré sur cet appareil.');
-  });
-  renderVotes();
+  /* cartes d'engagement : se retournent au survol, au clic ou au clavier */
+  $$('.flip').forEach(f => f.addEventListener('click', () => f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true')));
 
   /* ==========================================================
      Navigation, apparitions, compteurs
@@ -389,35 +414,25 @@
   }), { rootMargin: '-45% 0px -50% 0px' });
   $$('main section[id]').forEach(s => spy.observe(s));
 
-  // compteur animé
-  const stat = $('#statPieces');
-  if (reduced) stat.textContent = CATALOG.length;
-  else {
-    const t0 = performance.now();
-    (function tick(t) { const p = clamp((t - t0 - 900) / 1400); stat.textContent = Math.round(CATALOG.length * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
-  }
   $('#year').textContent = new Date().getFullYear();
 
   /* ==========================================================
-     Boucle principale : parallaxe + scène 3D du hero
+     Boucle principale : une seule rAF pour toutes les scènes
      ========================================================== */
-  const hero = $('.hero'), stageInner = $('#stageInner');
   const progress = $('.scroll-progress');
-  const depthEls = $$('[data-depth]').map(el => ({ el, depth: +el.dataset.depth, host: el.closest('section, footer') }));
   const innerPar = $$('[data-inner-parallax]');
   const footWord = $('[data-footer-word]');
-  const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
-
+  const ringPtr = { x: 0, y: 0, tx: 0, ty: 0 };
   if (canHover) {
-    hero.addEventListener('pointermove', e => {
-      const r = hero.getBoundingClientRect();
-      pointer.tx = ((e.clientX - r.left) / r.width - .5) * 2;
-      pointer.ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    ringStage.addEventListener('pointermove', e => {
+      const r = ringStage.getBoundingClientRect();
+      ringPtr.tx = ((e.clientX - r.left) / r.width - .5) * 2;
+      ringPtr.ty = ((e.clientY - r.top) / r.height - .5) * 2;
     });
-    hero.addEventListener('pointerleave', () => { pointer.tx = pointer.ty = 0; });
+    ringStage.addEventListener('pointerleave', () => { ringPtr.tx = ringPtr.ty = 0; });
   }
 
-  function measure() { sizeRing(); }
+  function measure() { sizeRing(); sizeTunnel(); }
   addEventListener('resize', measure);
   measure();
   if (document.fonts?.ready) document.fonts.ready.then(measure);
@@ -429,24 +444,22 @@
     nav.classList.toggle('scrolled', y > 40);
     progress.style.setProperty('--p', clamp(y / (document.documentElement.scrollHeight - vh)).toFixed(4));
 
-    // hero : la scène pivote avec le pointeur (ou oscille seule sur mobile) et s'ouvre au défilement
-    const hr = hero.getBoundingClientRect();
-    if (hr.bottom > 0 && !reduced) {
-      if (!canHover) { pointer.tx = Math.sin(now / 2600) * 0.6; pointer.ty = Math.cos(now / 3400) * 0.4; }
-      pointer.x = lerp(pointer.x, pointer.tx, 0.06);
-      pointer.y = lerp(pointer.y, pointer.ty, 0.06);
-      stageInner.style.setProperty('--mx', pointer.x.toFixed(4));
-      stageInner.style.setProperty('--my', pointer.y.toFixed(4));
-      stageInner.style.setProperty('--sp', clamp(-hr.top / hr.height).toFixed(4));
+    const dr = defile.getBoundingClientRect();
+    if (dr.bottom > -100 && dr.top < vh + 100) {
+      ringPtr.x = lerp(ringPtr.x, ringPtr.tx, 0.06); ringPtr.y = lerp(ringPtr.y, ringPtr.ty, 0.06);
+      updateRing(now, vh);
     }
 
     if (!reduced) {
-      // calques à vitesses différentes
-      for (const d of depthEls) {
-        const r = d.host.getBoundingClientRect();
-        if (r.bottom < -200 || r.top > vh + 200) continue;
-        d.el.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * d.depth).toFixed(1)}px`;
+      // pile des univers : s'oriente vers le pointeur
+      const ds = deckStage.getBoundingClientRect();
+      if (ds.bottom > 0 && ds.top < vh) {
+        deckState.x = lerp(deckState.x, deckState.tx, 0.07); deckState.y = lerp(deckState.y, deckState.ty, 0.07);
+        deck.style.setProperty('--mx', deckState.x.toFixed(4));
+        deck.style.setProperty('--my', deckState.y.toFixed(4));
       }
+      const tr = tunnel.getBoundingClientRect();
+      if (tr.bottom > -100 && tr.top < vh + 100) updateTunnel(vh);
       // image qui glisse à l'intérieur de son cadre
       for (const im of innerPar) {
         const f = im.parentElement.getBoundingClientRect();
@@ -456,19 +469,7 @@
       }
       const fr = footWord.parentElement.getBoundingClientRect();
       if (fr.top < vh) footWord.style.transform = `translate3d(0,${(clamp((fr.top - vh * 0.6) / vh, 0, 1) * 60).toFixed(1)}px,0)`;
-      // image d'aperçu des univers : suit le pointeur avec inertie et s'incline selon la vitesse
-      if (peekPos.on || peek.classList.contains('on')) {
-        const dx = peekPos.tx - peekPos.x, dy = peekPos.ty - peekPos.y;
-        peekPos.x += dx * 0.12; peekPos.y += dy * 0.12;
-        peek.style.transform = `translate3d(${(peekPos.x + 28).toFixed(1)}px,${(peekPos.y - peek.offsetHeight / 2).toFixed(1)}px,0)`;
-        peekInner.style.setProperty('--pry', clamp(dx * 0.12, -14, 14).toFixed(2) + 'deg');
-        peekInner.style.setProperty('--prx', clamp(-dy * 0.12, -10, 10).toFixed(2) + 'deg');
-        peekInner.style.setProperty('--ps', peekPos.on ? 1 : 0.9);
-      }
     }
-
-    const dr = defile.getBoundingClientRect();
-    if (dr.bottom > -100 && dr.top < vh + 100) updateRing(now, vh);
 
     requestAnimationFrame(frame);
   }
