@@ -446,7 +446,7 @@
   const ringPtr = { x: 0, y: 0, tx: 0, ty: 0 };
   /* histoire : panneau à lames tournantes, comme un panneau d'affichage à trois faces */
   const histoire = $('#histoire'), hWrap = $('#hWrap'), hBoard = $('#hBoard');
-  const hBeats = $$('.h-beat'), hBar = $('#hBar'), hCount = $('#hCount');
+  const hBeats = $$('.h-beat');
   const H_N = 10;
   hBoard.style.setProperty('--n', H_N);
   hBoard.innerHTML = Array.from({ length: H_N }, (_, i) => `<div class="h-slat" style="--i:${i}"><span></span><span></span><span></span></div>`).join('');
@@ -481,9 +481,7 @@
     if (beat !== hState.beat) {
       hState.beat = beat;
       hBeats.forEach((b, n) => b.classList.toggle('on', n === beat));
-      hCount.textContent = `0${beat + 1} / 03`;
     }
-    hBar.style.setProperty('--p', p.toFixed(4));
     hState.x = lerp(hState.x, hState.tx, 0.07); hState.y = lerp(hState.y, hState.ty, 0.07);
     hBoard.style.setProperty('--mx', hState.x.toFixed(4));
     hBoard.style.setProperty('--my', hState.y.toFixed(4));
