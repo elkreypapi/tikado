@@ -319,46 +319,62 @@
   /* ==========================================================
      Galerie : traversée en profondeur
      ========================================================== */
-  const T_IDS = ['robes-02', 'sacs-02', 'ensembles-17', 'robes-14', 'homme-06', 'robes-53', 'sacs-07', 'tops-04', 'robes-26', 'lingerie-04'].filter(id => byId[id]);
+  const T_IDS = ['robes-02', 'sacs-02', 'ensembles-17', 'robes-14', 'homme-06', 'robes-53', 'sacs-07', 'tops-04', 'robes-26', 'lingerie-04', 'homme-04', 'robes-05', 'sacs-16', 'tops-06'].filter(id => byId[id]);
   const tunnel = $('#galerie'), tunnelStage = $('#tunnelStage'), tunnelWorld = $('#tunnelWorld'), tunnelBar = $('#tunnelBar');
-  const T_GAP = 820, T_END = (T_IDS.length + 1) * T_GAP;
-  tunnelWorld.innerHTML = T_IDS.map((id, i) => `<button class="t-item" type="button" data-quick="${id}" aria-label="Aperçu : ${esc(byId[id].name)}"><img src="${img(id)}" alt="" loading="lazy" draggable="false"><span>${esc(byId[id].name)}<b>${String(i + 1).padStart(2, '0')}</b></span></button>`).join('')
+  const T_GAP = 620, T_START = 400, T_END = (T_IDS.length + 1) * T_GAP + 300, T_FRAMES = 9;
+  tunnelWorld.innerHTML = Array.from({ length: T_FRAMES }, () => '<i class="t-frame" aria-hidden="true"></i>').join('')
+    + T_IDS.map((id, i) => `<button class="t-item" type="button" data-quick="${id}" aria-label="Aperçu : ${esc(byId[id].name)}"><img src="${img(id)}" alt="" ${i < 4 ? '' : 'loading="lazy" '}draggable="false"><span>${esc(byId[id].name)}<b>${String(i + 1).padStart(2, '0')}</b></span></button>`).join('')
     + `<blockquote class="t-quote"><small>La philosophie TIKADO</small>Le goût n'a pas besoin <em>d'être un luxe.</em></blockquote>`;
-  const tItems = $$('.t-item', tunnelWorld), tQuote = $('.t-quote', tunnelWorld);
-  const tState = { cam: 0, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0 };
+  const tItems = $$('.t-item', tunnelWorld), tFrames = $$('.t-frame', tunnelWorld), tQuote = $('.t-quote', tunnelWorld);
+  const tState = { cam: 0, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0, t0: performance.now(), intro: scrollY < 40, hover: false };
+  const T_Y = [-0.02, 0.09, 0.11, 0.0];
   tunnelWorld.addEventListener('click', e => { const b = e.target.closest('[data-quick]'); if (b) openQuick(b.dataset.quick); });
   if (reduced) tunnel.classList.add('flat');
   else if (canHover) {
     tunnelStage.addEventListener('pointermove', e => {
+      tState.hover = true;
       tState.tx = (e.clientX / innerWidth - .5) * 2; tState.ty = (e.clientY / innerHeight - .5) * 2;
     });
-    tunnelStage.addEventListener('pointerleave', () => { tState.tx = tState.ty = 0; });
+    tunnelStage.addEventListener('pointerleave', () => { tState.hover = false; });
   }
   function sizeTunnel() {
     tState.w = tunnelStage.clientWidth; tState.h = tunnelStage.clientHeight;
-    tunnelWorld.style.setProperty('--tw', Math.round(clamp(Math.min(tState.w * 0.52, tState.h * 0.42), 150, 330)) + 'px');
+    tunnelWorld.style.setProperty('--tw', Math.round(clamp(Math.min(tState.w * 0.56, tState.h * 0.5), 150, 400)) + 'px');
   }
-  function updateTunnel(vh) {
+  const fog = z => clamp((z + 3400) / 1700) * clamp((430 - z) / 320);
+  function updateTunnel(vh, now) {
     const r = tunnel.getBoundingClientRect();
     const span = r.height - vh;
     const p = span > 10 ? clamp(-r.top / span) : 0;
     tunnelBar.style.setProperty('--p', p.toFixed(4));
-    tState.cam = lerp(tState.cam, p * 1.04 * T_END, 0.1);
-    tState.x = lerp(tState.x, tState.tx, 0.06); tState.y = lerp(tState.y, tState.ty, 0.06);
+    // à l'ouverture de la page, la caméra arrive de loin
+    const it = tState.intro ? clamp((now - tState.t0 - 200) / 2200) : 1;
+    const arrive = (1 - (1 - Math.pow(1 - it, 4))) * 2600;
+    tState.cam = lerp(tState.cam, T_START + p * 1.03 * (T_END - T_START), 0.1);
+    const cam = tState.cam - arrive;
+    // sans pointeur, la scène respire doucement
+    if (!tState.hover) { tState.tx = Math.sin(now / 3100) * 0.35; tState.ty = Math.cos(now / 4300) * 0.3; }
+    tState.x = lerp(tState.x, tState.tx, 0.05); tState.y = lerp(tState.y, tState.ty, 0.05);
     tunnelStage.style.setProperty('--mx', tState.x.toFixed(4));
     tunnelStage.style.setProperty('--my', tState.y.toFixed(4));
-    const spread = tState.w < 700 ? 0.27 : 0.23;
-    tItems.forEach((it, i) => {
+    const narrow = tState.w < 700;
+    tItems.forEach((el, i) => {
       const side = i % 2 ? 1 : -1;
-      const z = -(i + 1) * T_GAP + tState.cam;
-      const o = clamp((z + 3300) / 1500) * clamp((640 - z) / 380);
-      it.style.opacity = o.toFixed(3);
-      it.style.visibility = o < 0.02 ? 'hidden' : '';
+      const z = -(i + 1) * T_GAP + cam;
+      const o = fog(z);
+      el.style.opacity = o.toFixed(3);
+      el.style.visibility = o < 0.02 ? 'hidden' : '';
       if (o < 0.02) return;
-      const x = side * tState.w * spread, y = ((i * 37) % 5 - 2) * tState.h * 0.03;
-      it.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${-side * 13}deg)`;
+      const x = side * tState.w * ((narrow ? 0.27 : 0.21) + (i % 3) * 0.028), y = T_Y[i % 4] * tState.h;
+      el.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,${z.toFixed(1)}px) rotateY(${-side * 13}deg)`;
     });
-    const qz = Math.min(0, -T_END + tState.cam);
+    tFrames.forEach((el, k) => {
+      const z = -(k * 2 + 0.5) * T_GAP + cam;
+      const o = clamp((z + 3400) / 1700) * clamp((520 - z) / 320);
+      el.style.opacity = (o * 0.9).toFixed(3);
+      if (o > 0.01) el.style.transform = `translate3d(0,0,${z.toFixed(1)}px)`;
+    });
+    const qz = Math.min(0, -T_END + cam);
     tQuote.style.opacity = clamp((qz + 2600) / 1500).toFixed(3);
     tQuote.style.transform = `translate3d(0,0,${qz.toFixed(1)}px)`;
   }
@@ -492,7 +508,7 @@
 
     if (!reduced) {
       const tr = tunnel.getBoundingClientRect();
-      if (tr.bottom > -100 && tr.top < vh + 100) updateTunnel(vh);
+      if (tr.bottom > -100 && tr.top < vh + 100) updateTunnel(vh, now);
       const ps = prismStage.getBoundingClientRect();
       if (ps.bottom > 0 && ps.top < vh) {
         pState.x = lerp(pState.x, pState.tx, 0.07); pState.y = lerp(pState.y, pState.ty, 0.07);

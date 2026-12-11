@@ -177,14 +177,14 @@ p{color:var(--muted);max-width:46ch}
 /* ==========================================================
    GALERIE — traversée en profondeur pilotée par le défilement
    ========================================================== */
-.tunnel{height:440vh;background:var(--green);color:#fff;position:relative;margin-top:calc(var(--nav-h)*-1)}
+.tunnel{height:520vh;background:var(--green);color:#fff;position:relative;margin-top:calc(var(--nav-h)*-1)}
 .tunnel h1{font-size:clamp(27px,4.2vw,66px);color:#fff}
 .tunnel h1 em{color:var(--gold)}
 .tunnel-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
 .tunnel-head{position:absolute;left:0;right:0;top:calc(var(--nav-h) + clamp(18px,4vh,46px));z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;pointer-events:none}
 .tunnel .label{color:rgba(255,255,255,.72)}
 .tunnel-stage{position:absolute;inset:0;perspective:1000px;perspective-origin:calc(50% + var(--mx,0)*9%) calc(52% + var(--my,0)*7%)}
-.tunnel-world{position:absolute;left:50%;top:56%;width:0;height:0;transform-style:preserve-3d}
+.tunnel-world{position:absolute;left:50%;top:57%;width:0;height:0;transform-style:preserve-3d}
 .t-item,.t-quote{position:absolute;left:0;top:0;translate:-50% -50%;will-change:transform,opacity}
 .t-item{width:var(--tw,300px);display:block;text-align:left;color:#fff}
 .t-item img{width:100%;aspect-ratio:3/4.05;object-fit:cover;object-position:50% 14%;box-shadow:0 60px 90px -50px rgba(0,0,0,.7)}
@@ -193,6 +193,8 @@ p{color:var(--muted);max-width:46ch}
 .t-quote{width:min(88vw,980px);text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(38px,6.6vw,112px);line-height:1.04;letter-spacing:-.02em;color:#fff;margin:0}
 .t-quote em{font-style:italic;color:var(--gold)}
 .t-quote small{display:block;font-family:var(--text);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:26px}
+.t-frame{position:absolute;left:0;top:0;translate:-50% -50%;width:90vw;height:62svh;border:1px solid rgba(176,147,90,.55);pointer-events:none;will-change:transform,opacity}
+.tunnel.flat .t-frame{display:none}
 .tunnel-bar{position:absolute;left:var(--gut);right:var(--gut);bottom:28px;height:1px;background:rgba(255,255,255,.22)}
 .tunnel-bar span{display:block;height:100%;background:var(--gold);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 .tunnel.flat{height:auto}
