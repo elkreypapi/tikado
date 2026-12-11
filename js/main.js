@@ -320,7 +320,7 @@
      Galerie : traversée en profondeur
      ========================================================== */
   const T_IDS = ['robes-02', 'sacs-02', 'ensembles-17', 'robes-14', 'homme-06', 'robes-53', 'sacs-07', 'tops-04', 'robes-26', 'lingerie-04', 'homme-04', 'robes-05', 'sacs-16', 'tops-06'].filter(id => byId[id]);
-  const tunnel = $('#galerie'), tunnelStage = $('#tunnelStage'), tunnelWorld = $('#tunnelWorld'), tunnelBar = $('#tunnelBar');
+  const tunnel = $('#galerie'), tunnelStage = $('#tunnelStage'), tunnelWorld = $('#tunnelWorld');
   const T_GAP = 620, T_START = 400, T_END = (T_IDS.length + 1) * T_GAP + 300, T_FRAMES = 9;
   tunnelWorld.innerHTML = Array.from({ length: T_FRAMES }, () => '<i class="t-frame" aria-hidden="true"></i>').join('')
     + T_IDS.map((id, i) => `<button class="t-item" type="button" data-quick="${id}" aria-label="Aperçu : ${esc(byId[id].name)}"><img src="${img(id)}" alt="" ${i < 4 ? '' : 'loading="lazy" '}draggable="false"><span>${esc(byId[id].name)}<b>${String(i + 1).padStart(2, '0')}</b></span></button>`).join('')
@@ -346,7 +346,6 @@
     const r = tunnel.getBoundingClientRect();
     const span = r.height - vh;
     const p = span > 10 ? clamp(-r.top / span) : 0;
-    tunnelBar.style.setProperty('--p', p.toFixed(4));
     // à l'ouverture de la page, la caméra arrive de loin
     const it = tState.intro ? clamp((now - tState.t0 - 200) / 2200) : 1;
     const arrive = (1 - (1 - Math.pow(1 - it, 4))) * 2600;
