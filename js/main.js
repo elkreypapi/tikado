@@ -428,25 +428,51 @@
   const innerPar = $$('[data-inner-parallax]');
   const footWord = $('[data-footer-word]');
   const ringPtr = { x: 0, y: 0, tx: 0, ty: 0 };
-  const hStage = $('#hStage'), hCard = $('#hCard');
-  const hPtr = { x: 0, y: 0, tx: 0, ty: 0 };
+  /* histoire : panneau à lames tournantes, comme un panneau d'affichage à trois faces */
+  const histoire = $('#histoire'), hWrap = $('#hWrap'), hBoard = $('#hBoard');
+  const hBeats = $$('.h-beat'), hBar = $('#hBar'), hCount = $('#hCount');
+  const H_N = 10;
+  hBoard.style.setProperty('--n', H_N);
+  hBoard.innerHTML = Array.from({ length: H_N }, (_, i) => `<div class="h-slat" style="--i:${i}"><span></span><span></span><span></span></div>`).join('');
+  const hSlats = $$('.h-slat', hBoard);
+  const hState = { beat: 0, p: 0, x: 0, y: 0, tx: 0, ty: 0 };
   if (canHover) {
-    hStage.addEventListener('pointermove', e => {
-      const r = hStage.getBoundingClientRect();
-      hPtr.tx = ((e.clientX - r.left) / r.width - .5) * 2; hPtr.ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    hWrap.addEventListener('pointermove', e => {
+      const r = hWrap.getBoundingClientRect();
+      hState.tx = ((e.clientX - r.left) / r.width - .5) * 2; hState.ty = ((e.clientY - r.top) / r.height - .5) * 2;
     });
-    hStage.addEventListener('pointerleave', () => { hPtr.tx = hPtr.ty = 0; });
+    hWrap.addEventListener('pointerleave', () => { hState.tx = hState.ty = 0; });
   }
-  if (canHover) {
-    ringStage.addEventListener('pointermove', e => {
-      const r = ringStage.getBoundingClientRect();
-      ringPtr.tx = ((e.clientX - r.left) / r.width - .5) * 2;
-      ringPtr.ty = ((e.clientY - r.top) / r.height - .5) * 2;
+  function sizeBoard() { hBoard.style.setProperty('--sr', (hBoard.clientWidth / H_N / (2 * Math.tan(Math.PI / 3))).toFixed(2) + 'px'); }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function updateBoard(vh) {
+    const r = histoire.getBoundingClientRect();
+    const span = r.height - vh;
+    const target = span > 10 ? clamp(-r.top / span) : 0;
+    hState.p = lerp(hState.p, target, 0.12);
+    const p = hState.p;
+    const intro = clamp(1 - r.top / (vh * 0.75));          // les lames s'assemblent pendant l'arrivée
+    hSlats.forEach((s, i) => {
+      const lag = i / H_N * 0.55;
+      const e0 = ease(clamp((intro - lag * 0.8) / 0.56));
+      const e1 = ease(clamp(((p - 0.24) / 0.2 - lag) / 0.45));
+      const e2 = ease(clamp(((p - 0.6) / 0.2 - lag) / 0.45));
+      s.style.setProperty('--a', (-(e1 + e2) * 120 + (1 - e0) * 90).toFixed(2) + 'deg');
+      s.style.opacity = e0.toFixed(3);
     });
-    ringStage.addEventListener('pointerleave', () => { ringPtr.tx = ringPtr.ty = 0; });
+    const beat = p < 0.31 ? 0 : p < 0.67 ? 1 : 2;
+    if (beat !== hState.beat) {
+      hState.beat = beat;
+      hBeats.forEach((b, n) => b.classList.toggle('on', n === beat));
+      hCount.textContent = `0${beat + 1} / 03`;
+    }
+    hBar.style.setProperty('--p', p.toFixed(4));
+    hState.x = lerp(hState.x, hState.tx, 0.07); hState.y = lerp(hState.y, hState.ty, 0.07);
+    hBoard.style.setProperty('--mx', hState.x.toFixed(4));
+    hBoard.style.setProperty('--my', hState.y.toFixed(4));
   }
 
-  function measure() { sizeRing(); sizeTunnel(); sizePrism(); }
+  function measure() { sizeRing(); sizeTunnel(); sizePrism(); sizeBoard(); }
   addEventListener('resize', measure);
   measure();
   if (document.fonts?.ready) document.fonts.ready.then(measure);
@@ -473,14 +499,8 @@
         prismTilt.style.setProperty('--mx', pState.x.toFixed(4));
         prismTilt.style.setProperty('--my', pState.y.toFixed(4));
       }
-      // histoire : la photo de la boutique se redresse en arrivant au centre de l'écran
-      const hs = hStage.getBoundingClientRect();
-      if (hs.bottom > -200 && hs.top < vh + 200) {
-        hPtr.x = lerp(hPtr.x, hPtr.tx, 0.07); hPtr.y = lerp(hPtr.y, hPtr.ty, 0.07);
-        hCard.style.setProperty('--hp', clamp((hs.top + hs.height / 2 - vh / 2) / (vh * 0.7)).toFixed(4));
-        hCard.style.setProperty('--mx', hPtr.x.toFixed(4));
-        hCard.style.setProperty('--my', hPtr.y.toFixed(4));
-      }
+      const hr = histoire.getBoundingClientRect();
+      if (hr.bottom > -100 && hr.top < vh + 100) updateBoard(vh);
       // image qui glisse à l'intérieur de son cadre
       for (const im of innerPar) {
         const f = im.parentElement.getBoundingClientRect();
