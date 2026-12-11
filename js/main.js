@@ -256,8 +256,6 @@
     ring.style.setProperty('--rad', ringState.rad + 'px');
   }
   function ringTo(delta) { ringState.offset += delta; ringState.lastMove = performance.now(); }
-  $('#ringPrev').addEventListener('click', () => ringTo(-STEP));
-  $('#ringNext').addEventListener('click', () => ringTo(STEP));
   defile.addEventListener('keydown', e => {
     if (e.key === 'ArrowLeft') ringTo(-STEP);
     if (e.key === 'ArrowRight') ringTo(STEP);
