@@ -326,7 +326,7 @@
     + T_IDS.map((id, i) => `<button class="t-item" type="button" data-quick="${id}" aria-label="Aperçu : ${esc(byId[id].name)}"><img src="${img(id)}" alt="" ${i < 4 ? '' : 'loading="lazy" '}draggable="false"><span>${esc(byId[id].name)}<b>${String(i + 1).padStart(2, '0')}</b></span></button>`).join('')
     + `<blockquote class="t-quote"><small>La philosophie TIKADO</small>Le goût n'a pas besoin <em>d'être un luxe.</em></blockquote>`;
   const tItems = $$('.t-item', tunnelWorld), tFrames = $$('.t-frame', tunnelWorld), tQuote = $('.t-quote', tunnelWorld);
-  const tState = { cam: 0, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0, t0: performance.now(), intro: scrollY < 40, hover: false };
+  const tState = { cam: 0, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0, t0: performance.now(), intro: false, hover: false };
   const T_Y = [-0.02, 0.09, 0.11, 0.0];
   tunnelWorld.addEventListener('click', e => { const b = e.target.closest('[data-quick]'); if (b) openQuick(b.dataset.quick); });
   if (reduced) tunnel.classList.add('flat');
@@ -451,7 +451,7 @@
   hBoard.style.setProperty('--n', H_N);
   hBoard.innerHTML = Array.from({ length: H_N }, (_, i) => `<div class="h-slat" style="--i:${i}"><span></span><span></span><span></span></div>`).join('');
   const hSlats = $$('.h-slat', hBoard);
-  const hState = { beat: 0, p: 0, x: 0, y: 0, tx: 0, ty: 0 };
+  const hState = { t0: performance.now(), beat: 0, p: 0, x: 0, y: 0, tx: 0, ty: 0 };
   if (canHover) {
     hWrap.addEventListener('pointermove', e => {
       const r = hWrap.getBoundingClientRect();
@@ -461,13 +461,14 @@
   }
   function sizeBoard() { hBoard.style.setProperty('--sr', (hBoard.clientWidth / H_N / (2 * Math.tan(Math.PI / 3))).toFixed(2) + 'px'); }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  function updateBoard(vh) {
+  function updateBoard(vh, now) {
     const r = histoire.getBoundingClientRect();
     const span = r.height - vh;
     const target = span > 10 ? clamp(-r.top / span) : 0;
     hState.p = lerp(hState.p, target, 0.12);
     const p = hState.p;
-    const intro = clamp(1 - r.top / (vh * 0.75));          // les lames s'assemblent pendant l'arrivée
+    // les lames s'assemblent à l'ouverture de la page (ou pendant l'arrivée si on revient par le bas)
+    const intro = clamp(1 - r.top / (vh * 0.75)) * (reduced ? 1 : clamp((now - hState.t0 - 350) / 1700));
     hSlats.forEach((s, i) => {
       const lag = i / H_N * 0.55;
       const e0 = ease(clamp((intro - lag * 0.8) / 0.56));
@@ -516,7 +517,7 @@
         prismTilt.style.setProperty('--my', pState.y.toFixed(4));
       }
       const hr = histoire.getBoundingClientRect();
-      if (hr.bottom > -100 && hr.top < vh + 100) updateBoard(vh);
+      if (hr.bottom > -100 && hr.top < vh + 100) updateBoard(vh, now);
       // image qui glisse à l'intérieur de son cadre
       for (const im of innerPar) {
         const f = im.parentElement.getBoundingClientRect();

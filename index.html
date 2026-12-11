@@ -18,13 +18,13 @@
 
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
-    <a class="brand" href="#galerie" aria-label="TIKADO — accueil"><img src="assets/logo.png" alt="TIKADO" width="895" height="193"></a>
+    <a class="brand" href="#histoire" aria-label="TIKADO — accueil"><img src="assets/logo.png" alt="TIKADO" width="895" height="193"></a>
     <nav class="links" id="links" aria-label="Navigation principale">
+      <a href="#histoire">Histoire</a>
       <a href="#galerie">Galerie</a>
       <a href="#defile">Défilé</a>
       <a href="#univers">Univers</a>
       <a href="#boutique">Collection</a>
-      <a href="#histoire">Histoire</a>
     </nav>
     <div class="nav-actions">
       <button class="basket" id="openDrawer" type="button" aria-haspopup="dialog">Sélection <span>(<b id="cartCount">0</b>)</span></button>
@@ -35,7 +35,28 @@
 
 <main>
 
-<!-- ============ 01 — GALERIE : traversée en profondeur ============ -->
+<!-- ============ 01 — HISTOIRE : panneau à lames tournantes ============ -->
+<section class="histoire" id="histoire">
+  <div class="h-sticky">
+    <div class="wrap h-grid">
+      <div class="h-copy">
+        <h2>Une marque qui part <em>de tes envies.</em></h2>
+        <div class="h-beats" id="hBeats">
+          <p class="h-beat on">Chez TIKADO, nous croyons que chacun mérite de trouver des choses qui lui plaisent, lui sont utiles et correspondent à son budget.</p>
+          <p class="h-beat">Notre ambition : une expérience d'achat plus simple, plus transparente et plus humaine.</p>
+          <p class="h-beat">Parce que les meilleurs produits sont ceux que les gens ont vraiment envie d'acheter.</p>
+        </div>
+        <div class="h-meter" aria-hidden="true"><span id="hCount">01 / 03</span><i><b id="hBar"></b></i></div>
+        <a class="tlink" href="#boutique">Découvrir la collection</a>
+      </div>
+      <div class="h-board-wrap" id="hWrap">
+        <div class="h-board" id="hBoard" role="img" aria-label="La boutique TIKADO, puis des pièces de la collection"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ 02 — GALERIE : traversée en profondeur ============ -->
 <section class="tunnel" id="galerie" aria-label="La galerie TIKADO, une traversée en profondeur">
   <div class="tunnel-sticky">
     <header class="wrap tunnel-head">
@@ -49,7 +70,7 @@
   </div>
 </section>
 
-<!-- ============ 02 — DÉFILÉ : anneau 3D ============ -->
+<!-- ============ 03 — DÉFILÉ : anneau 3D ============ -->
 <section class="defile" id="defile" aria-label="Le défilé TIKADO en 3D">
   <div class="defile-sticky">
     <header class="wrap defile-head">
@@ -70,11 +91,11 @@
   </div>
 </section>
 
-<!-- ============ 03 — UNIVERS ============ -->
+<!-- ============ 04 — UNIVERS ============ -->
 <section class="section" id="univers">
   <div class="wrap">
     <header class="head">
-      <span class="label reveal">03 — Les univers</span>
+      <span class="label reveal">04 — Les univers</span>
       <h2 class="reveal" style="--d:.06s">Toujours une <em>bonne trouvaille.</em></h2>
     </header>
     <div class="index" id="cats"></div>
@@ -82,12 +103,12 @@
   <div class="peek" id="peek" aria-hidden="true"></div>
 </section>
 
-<!-- ============ 04 — COLLECTION ============ -->
+<!-- ============ 05 — COLLECTION ============ -->
 <section class="section" id="boutique">
   <div class="wrap">
     <header class="head head-row">
       <div>
-        <span class="label reveal">04 — La collection</span>
+        <span class="label reveal">05 — La collection</span>
         <h2 class="reveal" style="--d:.06s">Les pièces <em>à découvrir.</em></h2>
       </div>
       <div class="filters reveal" id="filters" role="group" aria-label="Filtrer par univers" style="--d:.12s"></div>
@@ -96,28 +117,6 @@
     <div class="more-row">
       <span class="label" id="shownInfo"></span>
       <button class="btn ghost" id="loadMore" type="button">Voir plus de pièces</button>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 05 — HISTOIRE : panneau à lames tournantes ============ -->
-<section class="histoire" id="histoire">
-  <div class="h-sticky">
-    <div class="wrap h-grid">
-      <div class="h-copy">
-        <span class="label">05 — Notre histoire</span>
-        <h2>Une marque qui part <em>de tes envies.</em></h2>
-        <div class="h-beats" id="hBeats">
-          <p class="h-beat on">Chez TIKADO, nous croyons que chacun mérite de trouver des choses qui lui plaisent, lui sont utiles et correspondent à son budget.</p>
-          <p class="h-beat">Notre ambition : une expérience d'achat plus simple, plus transparente et plus humaine.</p>
-          <p class="h-beat">Parce que les meilleurs produits sont ceux que les gens ont vraiment envie d'acheter.</p>
-        </div>
-        <div class="h-meter" aria-hidden="true"><span id="hCount">01 / 03</span><i><b id="hBar"></b></i></div>
-        <a class="tlink" href="#boutique">Découvrir la collection</a>
-      </div>
-      <div class="h-board-wrap" id="hWrap">
-        <div class="h-board" id="hBoard" role="img" aria-label="La boutique TIKADO, puis des pièces de la collection"></div>
-      </div>
     </div>
   </div>
 </section>
@@ -173,7 +172,7 @@
         <p>Coordonnées, conditions de vente, politique de retour et modes de livraison seront publiés avant l'ouverture des commandes en ligne.</p>
       </div>
     </div>
-    <div class="foot-bottom"><small>© <span id="year">2026</span> TIKADO</small><a href="#galerie">Retour en haut ↑</a></div>
+    <div class="foot-bottom"><small>© <span id="year">2026</span> TIKADO</small><a href="#histoire">Retour en haut ↑</a></div>
   </div>
 </footer>
 
