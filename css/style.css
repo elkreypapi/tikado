@@ -58,7 +58,7 @@ p{color:var(--muted);max-width:46ch}
 .scroll-progress span{display:block;height:100%;background:var(--green);transform-origin:0 50%;transform:scaleX(var(--p,0))}
 
 /* ---------- navigation ---------- */
-.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s}
+.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.97);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid transparent;transition:border-color .4s}
 .nav.scrolled{border-color:var(--line)}
 .nav-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:var(--nav-h)}
 .brand img{width:118px}
@@ -91,10 +91,9 @@ p{color:var(--muted);max-width:46ch}
 /* ==========================================================
    DÉFILÉ — anneau 3D piloté par le défilement
    ========================================================== */
-.defile{height:340vh;background:var(--paper);position:relative;margin-top:calc(var(--nav-h)*-1)}
+.defile{height:340vh;background:var(--paper);position:relative}
 .defile-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--nav-h) + clamp(18px,4vh,46px)) 0 clamp(20px,4vh,44px)}
 .defile-head{width:100%;position:relative;z-index:3;pointer-events:none}
-.defile-head h1{font-size:clamp(27px,4.2vw,66px);margin-top:14px}
 .hint{position:absolute;right:var(--gut);top:calc(var(--nav-h) + clamp(18px,4vh,46px));z-index:3;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);max-width:none}
 .ring-stage{position:relative;flex:1;min-height:0;perspective:1700px;perspective-origin:50% 46%;cursor:grab;touch-action:pan-y;user-select:none}
 .ring-stage.dragging{cursor:grabbing}
@@ -178,12 +177,14 @@ p{color:var(--muted);max-width:46ch}
 /* ==========================================================
    GALERIE — traversée en profondeur pilotée par le défilement
    ========================================================== */
-.tunnel{height:440vh;background:var(--green);color:#fff;position:relative}
+.tunnel{height:440vh;background:var(--green);color:#fff;position:relative;margin-top:calc(var(--nav-h)*-1)}
+.tunnel h1{font-size:clamp(27px,4.2vw,66px);color:#fff}
+.tunnel h1 em{color:var(--gold)}
 .tunnel-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.tunnel-head{position:absolute;left:0;right:0;top:calc(var(--nav-h) + 26px);z-index:3;display:flex;justify-content:space-between;gap:20px;pointer-events:none}
+.tunnel-head{position:absolute;left:0;right:0;top:calc(var(--nav-h) + clamp(18px,4vh,46px));z-index:3;display:flex;justify-content:space-between;align-items:flex-start;gap:20px;pointer-events:none}
 .tunnel .label{color:rgba(255,255,255,.72)}
 .tunnel-stage{position:absolute;inset:0;perspective:1000px;perspective-origin:calc(50% + var(--mx,0)*9%) calc(52% + var(--my,0)*7%)}
-.tunnel-world{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d}
+.tunnel-world{position:absolute;left:50%;top:56%;width:0;height:0;transform-style:preserve-3d}
 .t-item,.t-quote{position:absolute;left:0;top:0;translate:-50% -50%;will-change:transform,opacity}
 .t-item{width:var(--tw,300px);display:block;text-align:left;color:#fff}
 .t-item img{width:100%;aspect-ratio:3/4.05;object-fit:cover;object-position:50% 14%;box-shadow:0 60px 90px -50px rgba(0,0,0,.7)}
