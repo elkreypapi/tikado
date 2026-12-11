@@ -135,15 +135,22 @@ p{color:var(--muted);max-width:46ch}
 .more-row{display:flex;flex-direction:column;align-items:center;gap:22px;margin-top:clamp(56px,7vw,100px)}
 
 /* ==========================================================
-   HISTOIRE
+   HISTOIRE — la boutique se redresse en 3D au défilement
    ========================================================== */
-.histoire{background:var(--paper)}
-.histoire-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(36px,7vw,120px);align-items:center}
-.h-frame{overflow:hidden;aspect-ratio:4/4.6}
-.h-frame img{width:100%;height:122%;object-fit:cover;will-change:transform}
-.h-text p{margin-top:22px}
-.h-text h2{margin-bottom:34px}
-.h-text .tlink{margin-top:40px}
+.histoire{background:var(--paper);overflow:clip}
+.h-head{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(30px,6vw,110px);align-items:end}
+.h-text p+p{margin-top:18px}
+.h-text .tlink{margin-top:32px}
+.h-stage{max-width:1120px;margin:clamp(50px,7vw,110px) auto 0;perspective:1500px;perspective-origin:50% 30%}
+.h-card{position:relative;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(calc(var(--hp,0)*38deg + var(--my,0)*-4deg)) rotateY(calc(var(--mx,0)*6deg)) scale(calc(1 - var(--hp,0)*.14));will-change:transform}
+.h-photo{overflow:hidden;aspect-ratio:16/10.4;box-shadow:0 70px 110px -70px rgba(13,20,17,.6)}
+.h-photo img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.h-float{position:absolute;overflow:hidden;background:var(--paper);box-shadow:0 40px 60px -36px rgba(13,20,17,.6)}
+.h-float img{width:100%;height:100%;object-fit:cover;object-position:50% 14%}
+.h-f1{left:-5%;bottom:10%;width:17%;aspect-ratio:3/4;transform:translateZ(calc(110px + var(--hp,0)*140px))}
+.h-f2{right:-4%;top:9%;width:15%;aspect-ratio:1;transform:translateZ(calc(170px + var(--hp,0)*200px))}
+.h-tag{position:absolute;right:7%;bottom:-22px;margin:0;max-width:none;padding:16px 22px;background:var(--green);color:rgba(255,255,255,.8);font-size:10px;letter-spacing:.22em;text-transform:uppercase;transform:translateZ(calc(70px + var(--hp,0)*90px))}
+.h-tag b{display:block;font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:.06em;color:#fff;margin-bottom:2px}
 
 /* ---------- univers : index typographique ---------- */
 .index{border-top:1px solid var(--line)}
@@ -283,7 +290,12 @@ dialog::backdrop{background:rgba(13,20,17,.45);backdrop-filter:blur(3px);-webkit
   .cat-thumb{display:block;width:52px;height:66px;object-fit:cover;object-position:50% 15%}
   .cat-count{font-size:10px}
   .peek{display:none}
-  .histoire-grid{grid-template-columns:1fr}
+  .h-head{grid-template-columns:1fr}
+  .h-photo{aspect-ratio:4/3.4}
+  .h-f1{left:-3%;width:24%}
+  .h-f2{right:-3%;width:21%}
+  .h-tag{right:5%;bottom:-16px;padding:10px 14px;font-size:8.5px}
+  .h-tag b{font-size:15px}
   .eng-grid{grid-template-columns:1fr}
   .prism-stage{aspect-ratio:1/1.02;width:min(100%,520px);margin:0 auto}
   .hint,.tunnel-hint{display:none}

@@ -428,6 +428,15 @@
   const innerPar = $$('[data-inner-parallax]');
   const footWord = $('[data-footer-word]');
   const ringPtr = { x: 0, y: 0, tx: 0, ty: 0 };
+  const hStage = $('#hStage'), hCard = $('#hCard');
+  const hPtr = { x: 0, y: 0, tx: 0, ty: 0 };
+  if (canHover) {
+    hStage.addEventListener('pointermove', e => {
+      const r = hStage.getBoundingClientRect();
+      hPtr.tx = ((e.clientX - r.left) / r.width - .5) * 2; hPtr.ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    });
+    hStage.addEventListener('pointerleave', () => { hPtr.tx = hPtr.ty = 0; });
+  }
   if (canHover) {
     ringStage.addEventListener('pointermove', e => {
       const r = ringStage.getBoundingClientRect();
@@ -463,6 +472,14 @@
         pState.x = lerp(pState.x, pState.tx, 0.07); pState.y = lerp(pState.y, pState.ty, 0.07);
         prismTilt.style.setProperty('--mx', pState.x.toFixed(4));
         prismTilt.style.setProperty('--my', pState.y.toFixed(4));
+      }
+      // histoire : la photo de la boutique se redresse en arrivant au centre de l'écran
+      const hs = hStage.getBoundingClientRect();
+      if (hs.bottom > -200 && hs.top < vh + 200) {
+        hPtr.x = lerp(hPtr.x, hPtr.tx, 0.07); hPtr.y = lerp(hPtr.y, hPtr.ty, 0.07);
+        hCard.style.setProperty('--hp', clamp((hs.top + hs.height / 2 - vh / 2) / (vh * 0.7)).toFixed(4));
+        hCard.style.setProperty('--mx', hPtr.x.toFixed(4));
+        hCard.style.setProperty('--my', hPtr.y.toFixed(4));
       }
       // image qui glisse à l'intérieur de son cadre
       for (const im of innerPar) {
