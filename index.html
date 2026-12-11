@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TIKADO — Ton style. Tes envies. Ton budget.</title>
-<meta name="claude:search" content="Site vitrine de TIKADO, boutique de mode accessible en Haïti : robes, ensembles, tops, sacs, mode homme et lingerie. Le visiteur fait tourner un défilé 3D, feuillette les univers dans une pile de cartes 3D, filtre la collection, traverse une galerie en profondeur et compose sa sélection. Page en français, minimaliste, fond blanc et vert profond, effets de parallaxe et de 3D interactive.">
+<meta name="claude:search" content="Site vitrine de TIKADO, boutique de mode accessible en Haïti : robes, ensembles, tops, sacs, mode homme et lingerie. Le visiteur fait tourner un défilé 3D, traverse une galerie en profondeur, parcourt les univers, filtre la collection et compose sa sélection. Page en français, minimaliste, fond blanc et vert profond, effets de parallaxe et de 3D interactive.">
 <meta name="description" content="TIKADO — robes, ensembles, sacs et essentiels choisis avec goût et pensés pour ton budget. Découvre la collection, compose ta sélection.">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="preload" href="assets/fonts/bodoni-moda-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
@@ -21,9 +21,9 @@
     <a class="brand" href="#defile" aria-label="TIKADO — accueil"><img src="assets/logo.png" alt="TIKADO" width="895" height="193"></a>
     <nav class="links" id="links" aria-label="Navigation principale">
       <a href="#defile">Défilé</a>
+      <a href="#galerie">Galerie</a>
       <a href="#univers">Univers</a>
       <a href="#boutique">Collection</a>
-      <a href="#galerie">Galerie</a>
       <a href="#histoire">Histoire</a>
     </nav>
     <div class="nav-actions">
@@ -58,28 +58,38 @@
   </div>
 </section>
 
-<!-- ============ 02 — UNIVERS : pile de cartes 3D ============ -->
-<section class="section univers" id="univers">
-  <div class="wrap">
-    <header class="head">
-      <span class="label reveal">02 — Les univers</span>
-      <h2 class="reveal" style="--d:.06s">Toujours une <em>bonne trouvaille.</em></h2>
+<!-- ============ 02 — GALERIE : traversée en profondeur ============ -->
+<section class="tunnel" id="galerie" aria-label="La galerie TIKADO, une traversée en profondeur">
+  <div class="tunnel-sticky">
+    <header class="wrap tunnel-head">
+      <span class="label">02 — La galerie</span>
+      <span class="label tunnel-hint">Fais défiler pour avancer</span>
     </header>
-    <div class="univers-grid">
-      <div class="index" id="cats"></div>
-      <div class="deck-stage" id="deckStage">
-        <div class="deck" id="deck"></div>
-      </div>
+    <div class="tunnel-stage" id="tunnelStage">
+      <div class="tunnel-world" id="tunnelWorld"></div>
     </div>
+    <div class="tunnel-bar" aria-hidden="true"><span id="tunnelBar"></span></div>
   </div>
 </section>
 
-<!-- ============ 03 — COLLECTION ============ -->
+<!-- ============ 03 — UNIVERS ============ -->
+<section class="section" id="univers">
+  <div class="wrap">
+    <header class="head">
+      <span class="label reveal">03 — Les univers</span>
+      <h2 class="reveal" style="--d:.06s">Toujours une <em>bonne trouvaille.</em></h2>
+    </header>
+    <div class="index" id="cats"></div>
+  </div>
+  <div class="peek" id="peek" aria-hidden="true"></div>
+</section>
+
+<!-- ============ 04 — COLLECTION ============ -->
 <section class="section" id="boutique">
   <div class="wrap">
     <header class="head head-row">
       <div>
-        <span class="label reveal">03 — La collection</span>
+        <span class="label reveal">04 — La collection</span>
         <h2 class="reveal" style="--d:.06s">Les pièces <em>à découvrir.</em></h2>
       </div>
       <div class="filters reveal" id="filters" role="group" aria-label="Filtrer par univers" style="--d:.12s"></div>
@@ -89,20 +99,6 @@
       <span class="label" id="shownInfo"></span>
       <button class="btn ghost" id="loadMore" type="button">Voir plus de pièces</button>
     </div>
-  </div>
-</section>
-
-<!-- ============ 04 — GALERIE : traversée en profondeur ============ -->
-<section class="tunnel" id="galerie" aria-label="La galerie TIKADO, une traversée en profondeur">
-  <div class="tunnel-sticky">
-    <header class="wrap tunnel-head">
-      <span class="label">04 — La galerie</span>
-      <span class="label tunnel-hint">Fais défiler pour avancer</span>
-    </header>
-    <div class="tunnel-stage" id="tunnelStage">
-      <div class="tunnel-world" id="tunnelWorld"></div>
-    </div>
-    <div class="tunnel-bar" aria-hidden="true"><span id="tunnelBar"></span></div>
   </div>
 </section>
 
@@ -155,7 +151,7 @@
       <p>Ton style. Tes envies. Ton budget.<br>Une nouvelle vision du shopping accessible en Haïti.</p>
       <div>
         <span class="label">Explorer</span>
-        <p><a href="#defile">Le défilé</a><br><a href="#univers">Les univers</a><br><a href="#boutique">La collection</a><br><a href="#galerie">La galerie</a></p>
+        <p><a href="#defile">Le défilé</a><br><a href="#galerie">La galerie</a><br><a href="#univers">Les univers</a><br><a href="#boutique">La collection</a></p>
       </div>
       <div>
         <span class="label">Informations</span>

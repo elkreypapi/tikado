@@ -11,7 +11,7 @@ python3 -m http.server 8000
 - `index.html` — la page
 - `css/style.css` — styles, palette et scènes 3D
 - `js/catalog.js` — le catalogue (une ligne par article)
-- `js/main.js` — défilé 3D, pile des univers, collection, galerie en profondeur, sélection
+- `js/main.js` — défilé 3D, galerie en profondeur, univers, collection, sélection
 - `assets/products/` — photos produits (`thumb/` = vignettes 640 px)
 
 ## Ajouter ou modifier un article

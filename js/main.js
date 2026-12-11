@@ -149,67 +149,39 @@
   }
 
   /* ==========================================================
-     Univers : index + pile de cartes 3D
+     Univers (catégories)
      ========================================================== */
   const counts = CATALOG.reduce((m, p) => (m[p.cat] = (m[p.cat] || 0) + 1, m), {});
-  const catKeys = Object.keys(CATS), NC = catKeys.length;
-  const catsEl = $('#cats'), deck = $('#deck'), deckStage = $('#deckStage');
-  catsEl.innerHTML = catKeys.map((key, i) => `
+  const catsEl = $('#cats'), peek = $('#peek');
+  catsEl.innerHTML = Object.entries(CATS).map(([key, c], i) => `
     <button class="cat reveal" type="button" data-cat="${key}" data-i="${i}" style="--d:${i * 0.05}s">
       <span class="cat-num">0${i + 1}</span>
-      <h3>${CATS[key].label}</h3>
+      <h3>${c.label}</h3>
       <span class="cat-count">${counts[key] || 0} pièces</span>
       <span class="cat-arrow" aria-hidden="true">→</span>
+      <img class="cat-thumb" src="${thumb(c.cover)}" alt="" loading="lazy">
     </button>`).join('');
-  deck.innerHTML = catKeys.map((key, i) => `
-    <button class="deck-card" type="button" data-cat="${key}" data-i="${i}" aria-label="${CATS[key].label} : voir les ${counts[key] || 0} pièces">
-      <img src="${img(CATS[key].cover)}" alt="" loading="lazy" draggable="false">
-      <span class="deck-cap"><small>0${i + 1} / 0${NC}</small><b>${CATS[key].label}</b><i>Voir les ${counts[key] || 0} pièces →</i></span>
-    </button>`).join('');
-  const catBtns = $$('.cat', catsEl), deckCards = $$('.deck-card', deck);
-  const deckState = { active: 0, touched: 0, x: 0, y: 0, tx: 0, ty: 0 };
-  function setDeck(i, user) {
-    deckState.active = i;
-    if (user) deckState.touched = performance.now();
-    deckCards.forEach((c, n) => {
-      const k = (n - i + NC) % NC;
-      c.style.setProperty('--k', k);
-      c.classList.toggle('front', k === 0);
-      c.tabIndex = k === 0 ? 0 : -1;
+  peek.innerHTML = '<div class="peek-inner">' + Object.values(CATS).map(c => `<img src="${thumb(c.cover)}" alt="" loading="lazy">`).join('') + '</div>';
+  const peekImgs = $$('img', peek), peekInner = $('.peek-inner', peek);
+  const peekPos = { x: 0, y: 0, tx: 0, ty: 0, on: false };
+  if (canHover) {
+    catsEl.addEventListener('pointermove', e => {
+      const c = e.target.closest('.cat');
+      peekPos.tx = e.clientX; peekPos.ty = e.clientY;
+      if (!peekPos.on) { peekPos.x = peekPos.tx; peekPos.y = peekPos.ty; }
+      peekPos.on = !!c;
+      peek.classList.toggle('on', !!c);
+      if (c) peekImgs.forEach((im, i) => im.classList.toggle('on', i === +c.dataset.i));
     });
-    catBtns.forEach((b, n) => b.classList.toggle('active', n === i));
+    catsEl.addEventListener('pointerleave', () => { peekPos.on = false; peek.classList.remove('on'); });
+    addEventListener('scroll', () => { if (peekPos.on) { peekPos.on = false; peek.classList.remove('on'); } }, { passive: true });
   }
-  function goCat(key) {
-    setFilter(key);
-    $('#boutique').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
-  }
-  setDeck(0);
-  if (canHover) catsEl.addEventListener('pointerover', e => { const c = e.target.closest('.cat'); if (c && +c.dataset.i !== deckState.active) setDeck(+c.dataset.i, true); });
-  catsEl.addEventListener('focusin', e => { const c = e.target.closest('.cat'); if (c && canHover) setDeck(+c.dataset.i, true); });
   catsEl.addEventListener('click', e => {
     const c = e.target.closest('.cat'); if (!c) return;
-    const i = +c.dataset.i;
-    if (canHover || i === deckState.active) goCat(c.dataset.cat); else setDeck(i, true);   // tactile : 1er appui = montrer, 2e = ouvrir
+    peek.classList.remove('on'); peekPos.on = false;
+    setFilter(c.dataset.cat);
+    $('#boutique').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
-  deck.addEventListener('click', e => {
-    const c = e.target.closest('.deck-card'); if (!c) return;
-    const i = +c.dataset.i;
-    if (i === deckState.active) goCat(c.dataset.cat); else setDeck(i, true);
-  });
-  if (canHover) {
-    deckStage.addEventListener('pointermove', e => {
-      const r = deckStage.getBoundingClientRect();
-      deckState.tx = ((e.clientX - r.left) / r.width - .5) * 2;
-      deckState.ty = ((e.clientY - r.top) / r.height - .5) * 2;
-    });
-    deckStage.addEventListener('pointerleave', () => { deckState.tx = deckState.ty = 0; });
-  }
-  // la pile se feuillette seule tant que personne n'y touche
-  if (!reduced) setInterval(() => {
-    const r = deckStage.getBoundingClientRect();
-    if (document.hidden || r.bottom < 0 || r.top > innerHeight || performance.now() - deckState.touched < 7000) return;
-    setDeck((deckState.active + 1) % NC);
-  }, 3400);
 
   /* ==========================================================
      Boutique : filtres + grille paginée
@@ -451,13 +423,6 @@
     }
 
     if (!reduced) {
-      // pile des univers : s'oriente vers le pointeur
-      const ds = deckStage.getBoundingClientRect();
-      if (ds.bottom > 0 && ds.top < vh) {
-        deckState.x = lerp(deckState.x, deckState.tx, 0.07); deckState.y = lerp(deckState.y, deckState.ty, 0.07);
-        deck.style.setProperty('--mx', deckState.x.toFixed(4));
-        deck.style.setProperty('--my', deckState.y.toFixed(4));
-      }
       const tr = tunnel.getBoundingClientRect();
       if (tr.bottom > -100 && tr.top < vh + 100) updateTunnel(vh);
       // image qui glisse à l'intérieur de son cadre
@@ -466,6 +431,15 @@
         if (f.bottom < 0 || f.top > vh) continue;
         const p = clamp((vh - f.top) / (vh + f.height));
         im.style.transform = `translate3d(0,${(-p * (im.offsetHeight - f.height)).toFixed(1)}px,0)`;
+      }
+      // image d'aperçu des univers : suit le pointeur avec inertie et s'incline selon la vitesse
+      if (peekPos.on || peek.classList.contains('on')) {
+        const dx = peekPos.tx - peekPos.x, dy = peekPos.ty - peekPos.y;
+        peekPos.x += dx * 0.12; peekPos.y += dy * 0.12;
+        peek.style.transform = `translate3d(${(peekPos.x + 28).toFixed(1)}px,${(peekPos.y - peek.offsetHeight / 2).toFixed(1)}px,0)`;
+        peekInner.style.setProperty('--pry', clamp(dx * 0.12, -14, 14).toFixed(2) + 'deg');
+        peekInner.style.setProperty('--prx', clamp(-dy * 0.12, -10, 10).toFixed(2) + 'deg');
+        peekInner.style.setProperty('--ps', peekPos.on ? 1 : 0.9);
       }
       const fr = footWord.parentElement.getBoundingClientRect();
       if (fr.top < vh) footWord.style.transform = `translate3d(0,${(clamp((fr.top - vh * 0.6) / vh, 0, 1) * 60).toFixed(1)}px,0)`;
