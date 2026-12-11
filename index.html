@@ -116,26 +116,35 @@
   </div>
 </section>
 
-<!-- ============ ENGAGEMENTS : cartes qui se retournent ============ -->
-<section class="section engagements">
-  <div class="wrap">
-    <header class="head">
+<!-- ============ ENGAGEMENTS : prisme 3D ============ -->
+<section class="section engagements" id="engagements">
+  <div class="wrap eng-grid">
+    <div>
       <span class="label reveal">Nos engagements</span>
       <h2 class="reveal" style="--d:.06s">Simple, clair et <em>accessible.</em></h2>
-    </header>
-    <div class="trust">
-      <button class="flip reveal" type="button" aria-pressed="false"><span class="flip-inner">
-        <span class="flip-face flip-front"><b>01</b><strong>Des prix transparents</strong><i>Retourner</i></span>
-        <span class="flip-face flip-back"><b>01</b><span>Un prix lisible, sans mauvaise surprise au moment de commander.</span></span>
-      </span></button>
-      <button class="flip reveal" type="button" aria-pressed="false" style="--d:.08s"><span class="flip-inner">
-        <span class="flip-face flip-front"><b>02</b><strong>Une sélection réfléchie</strong><i>Retourner</i></span>
-        <span class="flip-face flip-back"><b>02</b><span>Des produits choisis selon les besoins et les envies des clients.</span></span>
-      </span></button>
-      <button class="flip reveal" type="button" aria-pressed="false" style="--d:.16s"><span class="flip-inner">
-        <span class="flip-face flip-front"><b>03</b><strong>Une relation humaine</strong><i>Retourner</i></span>
-        <span class="flip-face flip-back"><b>03</b><span>Des informations claires et un accompagnement sur les commandes.</span></span>
-      </span></button>
+      <div class="eng-list reveal" style="--d:.12s" role="group" aria-label="Nos trois engagements">
+        <button class="eng-tab" type="button" data-eng="0" aria-pressed="true"><b>01</b><strong>Des prix transparents</strong></button>
+        <button class="eng-tab" type="button" data-eng="1" aria-pressed="false"><b>02</b><strong>Une sélection réfléchie</strong></button>
+        <button class="eng-tab" type="button" data-eng="2" aria-pressed="false"><b>03</b><strong>Une relation humaine</strong></button>
+      </div>
+    </div>
+    <div class="prism-stage reveal" id="prismStage" style="--d:.1s">
+      <div class="prism-tilt" id="prismTilt">
+        <div class="prism" id="prism">
+          <article class="prism-face" style="--i:0">
+            <div class="pf-text"><b aria-hidden="true">01</b><div><h3>Des prix transparents</h3><p>Un prix lisible dès le départ, sans mauvaise surprise au moment de commander.</p></div></div>
+            <img src="assets/products/robes-21.webp" alt="" loading="lazy">
+          </article>
+          <article class="prism-face" style="--i:1">
+            <div class="pf-text"><b aria-hidden="true">02</b><div><h3>Une sélection réfléchie</h3><p>Chaque pièce est choisie pour son style et son prix, selon les envies de nos clients.</p></div></div>
+            <img src="assets/products/sacs-18.webp" alt="" loading="lazy">
+          </article>
+          <article class="prism-face" style="--i:2">
+            <div class="pf-text"><b aria-hidden="true">03</b><div><h3>Une relation humaine</h3><p>Des informations claires et une vraie personne pour t'accompagner sur ta commande.</p></div></div>
+            <img src="assets/products/homme-08.webp" alt="" loading="lazy">
+          </article>
+        </div>
+      </div>
     </div>
   </div>
 </section>

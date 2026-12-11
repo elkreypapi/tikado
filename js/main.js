@@ -363,8 +363,41 @@
     tQuote.style.transform = `translate3d(0,0,${qz.toFixed(1)}px)`;
   }
 
-  /* cartes d'engagement : se retournent au survol, au clic ou au clavier */
-  $$('.flip').forEach(f => f.addEventListener('click', () => f.setAttribute('aria-pressed', f.getAttribute('aria-pressed') !== 'true')));
+  /* ==========================================================
+     Engagements : prisme 3D à trois faces
+     ========================================================== */
+  const prismStage = $('#prismStage'), prismTilt = $('#prismTilt'), prism = $('#prism');
+  const engTabs = $$('.eng-tab');
+  const pState = { step: 0, touched: 0, x: 0, y: 0, tx: 0, ty: 0 };
+  function setEng(i, user) {
+    const cur = ((pState.step % 3) + 3) % 3;
+    let d = i - cur; if (d > 1) d -= 3; if (d < -1) d += 3;   // toujours par le chemin le plus court
+    pState.step += d;
+    if (user) pState.touched = performance.now();
+    prism.style.setProperty('--pa', pState.step * 120 + 'deg');
+    engTabs.forEach((t, n) => { t.classList.toggle('active', n === i); t.setAttribute('aria-pressed', n === i); });
+  }
+  engTabs.forEach((t, i) => {
+    t.addEventListener('click', () => setEng(i, true));
+    t.addEventListener('focus', () => setEng(i, true));
+    if (canHover) t.addEventListener('pointerenter', () => setEng(i, true));
+  });
+  prismStage.addEventListener('click', () => setEng((((pState.step + 1) % 3) + 3) % 3, true));
+  if (canHover) {
+    prismStage.addEventListener('pointermove', e => {
+      const r = prismStage.getBoundingClientRect();
+      pState.tx = ((e.clientX - r.left) / r.width - .5) * 2; pState.ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    });
+    prismStage.addEventListener('pointerleave', () => { pState.tx = pState.ty = 0; });
+  }
+  function sizePrism() { prismStage.style.setProperty('--pr', (prismStage.clientHeight / (2 * Math.tan(Math.PI / 3))).toFixed(1) + 'px'); }
+  setEng(0);
+  // le prisme tourne seul tant que personne n'y touche
+  if (!reduced) setInterval(() => {
+    const r = prismStage.getBoundingClientRect();
+    if (document.hidden || r.bottom < 0 || r.top > innerHeight || performance.now() - pState.touched < 8000) return;
+    setEng((((pState.step + 1) % 3) + 3) % 3);
+  }, 4600);
 
   /* ==========================================================
      Navigation, apparitions, compteurs
@@ -404,7 +437,7 @@
     ringStage.addEventListener('pointerleave', () => { ringPtr.tx = ringPtr.ty = 0; });
   }
 
-  function measure() { sizeRing(); sizeTunnel(); }
+  function measure() { sizeRing(); sizeTunnel(); sizePrism(); }
   addEventListener('resize', measure);
   measure();
   if (document.fonts?.ready) document.fonts.ready.then(measure);
@@ -425,6 +458,12 @@
     if (!reduced) {
       const tr = tunnel.getBoundingClientRect();
       if (tr.bottom > -100 && tr.top < vh + 100) updateTunnel(vh);
+      const ps = prismStage.getBoundingClientRect();
+      if (ps.bottom > 0 && ps.top < vh) {
+        pState.x = lerp(pState.x, pState.tx, 0.07); pState.y = lerp(pState.y, pState.ty, 0.07);
+        prismTilt.style.setProperty('--mx', pState.x.toFixed(4));
+        prismTilt.style.setProperty('--my', pState.y.toFixed(4));
+      }
       // image qui glisse à l'intérieur de son cadre
       for (const im of innerPar) {
         const f = im.parentElement.getBoundingClientRect();
