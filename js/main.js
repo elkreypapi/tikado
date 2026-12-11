@@ -250,7 +250,7 @@
 
   function sizeRing() {
     const h = ringStage.clientHeight, w = ringStage.clientWidth;
-    const iw = Math.round(clamp(Math.min(h / 1.55, w * 0.5), 130, 340));
+    const iw = Math.round(clamp(Math.min(h / 1.42, w * (w < 700 ? 0.74 : 0.5)), 130, 420));
     ringState.rad = Math.round(iw / 2 / Math.tan(Math.PI / N) * 1.14);
     ring.style.setProperty('--iw', iw + 'px');
     ring.style.setProperty('--rad', ringState.rad + 'px');
