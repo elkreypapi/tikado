@@ -15,12 +15,12 @@
   const CATALOG = window.TIKADO_CATALOG || [];
   const byId = Object.fromEntries(CATALOG.map(p => [p.id, p]));
   const CATS = {
-    robes:     { label: 'Robes',           text: 'Du cocktail à la soirée, des coupes qui te mettent en valeur.', cover: 'robes-05' },
-    sacs:      { label: 'Sacs',            text: 'Les détails qui font toute la différence.',                      cover: 'sacs-03' },
-    ensembles: { label: 'Ensembles & bas', text: 'Combinaisons, jupes et ensembles prêts à sortir.',               cover: 'ensembles-16' },
-    tops:      { label: 'Tops',            text: 'Les hauts qui changent une tenue.',                              cover: 'tops-05' },
-    homme:     { label: 'Homme',           text: 'T-shirts et polos faciles à porter.',                            cover: 'homme-06' },
-    lingerie:  { label: 'Lingerie',        text: 'Dentelle délicate, petits prix.',                                cover: 'lingerie-05' },
+    robes:     { label: 'Robes',           text: 'Du cocktail à la soirée, des coupes qui te mettent en valeur.', cover: 'robes-46' },
+    sacs:      { label: 'Sacs',            text: 'Les détails qui font toute la différence.',                      cover: 'sacs-18' },
+    ensembles: { label: 'Ensembles & bas', text: 'Combinaisons, jupes et ensembles prêts à sortir.',               cover: 'ensembles-03' },
+    tops:      { label: 'Tops',            text: 'Les hauts qui changent une tenue.',                              cover: 'tops-09' },
+    homme:     { label: 'Homme',           text: 'T-shirts et polos faciles à porter.',                            cover: 'homme-08' },
+    lingerie:  { label: 'Lingerie',        text: 'Dentelle délicate, petits prix.',                                cover: 'lingerie-04' },
   };
   const img = id => `assets/products/${id}.webp`;
   const thumb = id => `assets/products/thumb/${id}.webp`;
@@ -80,7 +80,7 @@
     $$('.p-add').forEach(b => {
       const on = selection.includes(b.dataset.id);
       b.classList.toggle('on', on);
-      b.textContent = on ? '✓' : '+';
+      b.textContent = on ? '−' : '+';
       b.setAttribute('aria-pressed', on);
     });
     renderDrawer();
@@ -89,12 +89,12 @@
   function toggleSel(id) {
     const p = byId[id]; if (!p) return;
     if (selection.includes(id)) { selection = selection.filter(x => x !== id); toast(`${p.name} retiré de ta sélection`); }
-    else { selection.push(id); toast(`${p.name} ajouté à ta sélection ♡`); }
+    else { selection.push(id); toast(`${p.name} ajouté à ta sélection`); }
     syncSelection(true);
   }
   function renderDrawer() {
     if (!selection.length) {
-      drawerList.innerHTML = '<div class="d-empty"><span>◡</span><p>Ta sélection est vide.<br>Ajoute tes coups de cœur avec le bouton +.</p></div>';
+      drawerList.innerHTML = '<div class="d-empty"><p>Ta sélection est vide.<br>Ajoute tes coups de cœur avec le bouton +.</p></div>';
     } else {
       drawerList.innerHTML = selection.map(id => {
         const p = byId[id];
@@ -125,8 +125,7 @@
   let quickId = null;
   function updateQuickBtn() {
     const on = selection.includes(quickId);
-    qAdd.querySelector('span').textContent = on ? 'Dans ma sélection' : 'Ajouter à ma sélection';
-    qAdd.querySelector('i').textContent = on ? '✓' : '+';
+    qAdd.textContent = on ? 'Retirer de ma sélection' : 'Ajouter à ma sélection';
   }
   function openQuick(id) {
     const p = byId[id]; if (!p) return;
@@ -153,16 +152,33 @@
      Univers (catégories)
      ========================================================== */
   const counts = CATALOG.reduce((m, p) => (m[p.cat] = (m[p.cat] || 0) + 1, m), {});
-  const catsEl = $('#cats');
+  const catsEl = $('#cats'), peek = $('#peek');
   catsEl.innerHTML = Object.entries(CATS).map(([key, c], i) => `
-    <button class="cat reveal" type="button" data-cat="${key}" data-tilt data-tilt-max="8" style="--d:${i * 0.06}s">
-      <span class="cat-bg"><img src="${img(c.cover)}" alt="" loading="lazy"><span class="cat-glare"></span></span>
+    <button class="cat reveal" type="button" data-cat="${key}" data-i="${i}" style="--d:${i * 0.05}s">
       <span class="cat-num">0${i + 1}</span>
-      <span class="cat-info"><span><h3>${c.label}</h3><p>${c.text}</p></span><span class="cat-count">${counts[key] || 0} pièces</span></span>
+      <h3>${c.label}</h3>
+      <span class="cat-count">${counts[key] || 0} pièces</span>
+      <span class="cat-arrow" aria-hidden="true">→</span>
+      <img class="cat-thumb" src="${thumb(c.cover)}" alt="" loading="lazy">
     </button>`).join('');
-  $$('.cat', catsEl).forEach(bindTilt);
+  peek.innerHTML = '<div class="peek-inner">' + Object.values(CATS).map(c => `<img src="${thumb(c.cover)}" alt="" loading="lazy">`).join('') + '</div>';
+  const peekImgs = $$('img', peek), peekInner = $('.peek-inner', peek);
+  const peekPos = { x: 0, y: 0, tx: 0, ty: 0, on: false };
+  if (canHover) {
+    catsEl.addEventListener('pointermove', e => {
+      const c = e.target.closest('.cat');
+      peekPos.tx = e.clientX; peekPos.ty = e.clientY;
+      if (!peekPos.on) { peekPos.x = peekPos.tx; peekPos.y = peekPos.ty; }
+      peekPos.on = !!c;
+      peek.classList.toggle('on', !!c);
+      if (c) peekImgs.forEach((im, i) => im.classList.toggle('on', i === +c.dataset.i));
+    });
+    catsEl.addEventListener('pointerleave', () => { peekPos.on = false; peek.classList.remove('on'); });
+    addEventListener('scroll', () => { if (peekPos.on) { peekPos.on = false; peek.classList.remove('on'); } }, { passive: true });
+  }
   catsEl.addEventListener('click', e => {
     const c = e.target.closest('.cat'); if (!c) return;
+    peek.classList.remove('on'); peekPos.on = false;
     setFilter(c.dataset.cat);
     $('#boutique').scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   });
@@ -185,17 +201,15 @@
 
   function cardHTML(p, i) {
     const on = selection.includes(p.id);
-    return `<article class="p-card" data-tilt data-tilt-max="7" style="--i:${i}">
+    return `<article class="p-card" data-tilt data-tilt-max="3.5" style="--i:${i}">
       <button class="p-media" type="button" data-quick="${p.id}" aria-label="Aperçu : ${esc(p.name)}">
-        <img src="${thumb(p.id)}" alt="${esc(p.name)}" loading="lazy" width="480" height="640">
-        <span class="glare"></span><span class="p-view">Aperçu rapide</span>
+        <img src="${thumb(p.id)}" alt="${esc(p.name)}" loading="lazy" width="640" height="853">
+        <span class="p-view">Aperçu</span>
       </button>
       <div class="p-meta">
-        <small>${CATS[p.cat].label}</small>
         <h3>${esc(p.name)}</h3>
-        <div class="p-row"><span>Prix à confirmer</span>
-          <button class="p-add${on ? ' on' : ''}" type="button" data-id="${p.id}" aria-pressed="${on}" aria-label="Ajouter ${esc(p.name)} à ma sélection">${on ? '✓' : '+'}</button>
-        </div>
+        <button class="p-add${on ? ' on' : ''}" type="button" data-id="${p.id}" aria-pressed="${on}" aria-label="Ajouter ${esc(p.name)} à ma sélection">${on ? '−' : '+'}</button>
+        <small>${CATS[p.cat].label} · Prix à confirmer</small>
       </div>
     </article>`;
   }
@@ -208,7 +222,7 @@
     cards.forEach(bindTilt);
     shown += next.length;
     moreBtn.hidden = shown >= list.length;
-    shownInfo.textContent = `${shown} sur ${list.length} pièces affichées`;
+    shownInfo.textContent = `${String(shown).padStart(2, '0')} / ${list.length} pièces`;
   }
   function setFilter(f) {
     filter = f;
@@ -222,22 +236,21 @@
     const add = e.target.closest('.p-add'); if (add) return toggleSel(add.dataset.id);
     const q = e.target.closest('[data-quick]'); if (q) openQuick(q.dataset.quick);
   });
-  $('#shopCount').textContent = CATALOG.length;
   renderMore();
 
   /* ==========================================================
      Défilé : anneau 3D
      ========================================================== */
-  const RING_IDS = ['robes-02', 'sacs-21', 'robes-37', 'homme-02', 'robes-53', 'sacs-09', 'ensembles-03', 'robes-33', 'tops-02', 'robes-16', 'sacs-15', 'robes-07'].filter(id => byId[id]);
+  const RING_IDS = ['robes-46', 'sacs-20', 'robes-37', 'homme-02', 'robes-21', 'sacs-18', 'ensembles-03', 'robes-40', 'tops-09', 'robes-03', 'sacs-09', 'robes-28'].filter(id => byId[id]);
   const defile = $('#defile'), ringStage = $('#ringStage'), ring = $('#ring');
   const N = RING_IDS.length, STEP = 360 / N;
-  ring.innerHTML = RING_IDS.map((id, i) => `<button class="ring-item" type="button" data-quick="${id}" style="--a:${i * STEP}deg" aria-label="${esc(byId[id].name)}"><img src="${thumb(id)}" alt="" loading="lazy" draggable="false"></button>`).join('');
+  ring.innerHTML = RING_IDS.map((id, i) => `<button class="ring-item" type="button" data-quick="${id}" style="--a:${i * STEP}deg" aria-label="${esc(byId[id].name)}"><img src="${img(id)}" alt="" loading="lazy" draggable="false"></button>`).join('');
   const ringItems = $$('.ring-item', ring);
   const ringState = { cur: 0, offset: 0, progress: 0, lastMove: 0, front: -1, rad: 500, dragging: false, moved: 0 };
 
   function sizeRing() {
     const h = ringStage.clientHeight, w = ringStage.clientWidth;
-    const iw = Math.round(clamp(Math.min(h / 1.7, w * 0.46), 120, 300));
+    const iw = Math.round(clamp(Math.min(h / 1.55, w * 0.5), 130, 340));
     ringState.rad = Math.round(iw / 2 / Math.tan(Math.PI / N) * 1.14);
     ring.style.setProperty('--iw', iw + 'px');
     ring.style.setProperty('--rad', ringState.rad + 'px');
@@ -300,9 +313,7 @@
       $('#ringName').textContent = p.name;
       $('#ringIdx').textContent = `${String(front + 1).padStart(2, '0')} / ${String(N).padStart(2, '0')}`;
     }
-    wordEl.style.setProperty('--wx', ((0.5 - ringState.progress) * 320).toFixed(1) + 'px');
   }
-  const wordEl = $('[data-defile-word]');
   let lastScrollY = scrollY;
 
   /* ==========================================================
@@ -319,7 +330,7 @@
     $('#qtyLabel').textContent = n;
     $('#price').textContent = fmt(active[1]);
     const saved = TIERS[0][1] - active[1];
-    $('#save').textContent = saved ? `− ${fmt(saved)} par article` : '';
+    $('#save').textContent = saved ? `− ${fmt(saved)}` : '';
     dotEls.forEach((d, i) => d.classList.toggle('on', i < n));
     $('#tierBox').innerHTML = TIERS.map(t => `<span class="${t[0] === active[0] ? 'on' : ''}">${t[0]}+<b>${fmt(t[1])}</b></span>`).join('');
     $('#next').textContent = next ? `Encore ${next[0] - n} commande${next[0] - n > 1 ? 's' : ''} pour atteindre le prochain palier.` : 'Dernier palier atteint : le meilleur prix pour tout le Cercle.';
@@ -331,25 +342,22 @@
      Choix : vote (mémorisé sur l'appareil)
      ========================================================== */
   const VOTES = [
-    { key: 'sacs', title: 'Sacs et accessoires', text: 'Des modèles utiles et tendance.', imgs: ['sacs-12', 'sacs-07', 'sacs-19'] },
-    { key: 'robes', title: 'Robes de soirée', text: 'Les pièces qui font tourner les têtes.', imgs: ['robes-40', 'robes-21', 'robes-35'] },
-    { key: 'homme', title: 'Essentiels homme', text: 'Les pièces à porter tous les jours.', imgs: ['homme-08', 'homme-01', 'homme-07'] },
+    { key: 'sacs', title: 'Sacs et accessoires', text: 'Des modèles utiles et tendance.', img: 'sacs-02' },
+    { key: 'robes', title: 'Robes de soirée', text: 'Les pièces qui font tourner les têtes.', img: 'robes-40' },
+    { key: 'homme', title: 'Essentiels homme', text: 'Les pièces à porter tous les jours.', img: 'homme-04' },
   ];
   const voteGrid = $('#voteGrid');
   let myVote = store.get('tikado:vote', null);
   function renderVotes() {
     voteGrid.innerHTML = VOTES.map((v, i) => {
       const mine = myVote === v.key;
-      return `<div class="vote reveal in${mine ? ' mine' : ''}" data-tilt data-tilt-max="6" style="--d:${i * 0.08}s">
-        <div class="vote-media">${v.imgs.map(id => `<img src="${thumb(id)}" alt="" loading="lazy">`).join('')}</div>
+      return `<div class="vote reveal in${mine ? ' mine' : ''}" style="--d:${i * 0.08}s">
+        <button class="vote-media" type="button" data-vote="${v.key}" tabindex="-1" aria-hidden="true"><img src="${img(v.img)}" alt="" loading="lazy"></button>
         <div class="vote-body">
-          <h3>${v.title}</h3><p class="muted">${v.text}</p>
-          <div class="vote-bar"><i style="--w:${mine ? 100 : 0}%"></i></div>
-          <div class="vote-count"><span>${mine ? 'Ton vote ✓' : 'Pas encore voté'}</span></div>
-          <button class="soft" type="button" data-vote="${v.key}" aria-pressed="${mine}">${mine ? 'Vote enregistré' : 'Je vote pour ça'}</button>
+          <div><h3>${v.title}</h3><p>${v.text}</p></div>
+          <button class="tlink" type="button" data-vote="${v.key}" aria-pressed="${mine}">${mine ? 'Ton vote ✓' : 'Voter'}</button>
         </div></div>`;
     }).join('');
-    $$('.vote', voteGrid).forEach(bindTilt);
   }
   voteGrid.addEventListener('click', e => {
     const b = e.target.closest('[data-vote]'); if (!b) return;
@@ -386,7 +394,7 @@
   if (reduced) stat.textContent = CATALOG.length;
   else {
     const t0 = performance.now();
-    (function tick(t) { const p = clamp((t - t0 - 500) / 1400); stat.textContent = Math.round(CATALOG.length * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
+    (function tick(t) { const p = clamp((t - t0 - 900) / 1400); stat.textContent = Math.round(CATALOG.length * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(tick); })(t0);
   }
   $('#year').textContent = new Date().getFullYear();
 
@@ -397,7 +405,6 @@
   const progress = $('.scroll-progress');
   const depthEls = $$('[data-depth]').map(el => ({ el, depth: +el.dataset.depth, host: el.closest('section, footer') }));
   const innerPar = $$('[data-inner-parallax]');
-  const marquee = $('[data-marquee]');
   const footWord = $('[data-footer-word]');
   const pointer = { x: 0, y: 0, tx: 0, ty: 0 };
 
@@ -410,8 +417,7 @@
     hero.addEventListener('pointerleave', () => { pointer.tx = pointer.ty = 0; });
   }
 
-  let marqueeHalf = 0;
-  function measure() { sizeRing(); marqueeHalf = marquee.scrollWidth / 2; }
+  function measure() { sizeRing(); }
   addEventListener('resize', measure);
   measure();
   if (document.fonts?.ready) document.fonts.ready.then(measure);
@@ -426,7 +432,7 @@
     // hero : la scène pivote avec le pointeur (ou oscille seule sur mobile) et s'ouvre au défilement
     const hr = hero.getBoundingClientRect();
     if (hr.bottom > 0 && !reduced) {
-      if (!canHover) { pointer.tx = Math.sin(now / 2300) * 0.55; pointer.ty = Math.cos(now / 3100) * 0.35; }
+      if (!canHover) { pointer.tx = Math.sin(now / 2600) * 0.6; pointer.ty = Math.cos(now / 3400) * 0.4; }
       pointer.x = lerp(pointer.x, pointer.tx, 0.06);
       pointer.y = lerp(pointer.y, pointer.ty, 0.06);
       stageInner.style.setProperty('--mx', pointer.x.toFixed(4));
@@ -448,9 +454,17 @@
         const p = clamp((vh - f.top) / (vh + f.height));
         im.style.transform = `translate3d(0,${(-p * (im.offsetHeight - f.height)).toFixed(1)}px,0)`;
       }
-      if (marqueeHalf) marquee.style.transform = `translate3d(${(-((y * 0.35 + now * 0.03) % marqueeHalf)).toFixed(1)}px,0,0)`;
       const fr = footWord.parentElement.getBoundingClientRect();
-      if (fr.top < vh) footWord.style.transform = `translate3d(0,${(clamp((fr.bottom - vh) / fr.height, -1, 1) * 40).toFixed(1)}%,0)`;
+      if (fr.top < vh) footWord.style.transform = `translate3d(0,${(clamp((fr.top - vh * 0.6) / vh, 0, 1) * 60).toFixed(1)}px,0)`;
+      // image d'aperçu des univers : suit le pointeur avec inertie et s'incline selon la vitesse
+      if (peekPos.on || peek.classList.contains('on')) {
+        const dx = peekPos.tx - peekPos.x, dy = peekPos.ty - peekPos.y;
+        peekPos.x += dx * 0.12; peekPos.y += dy * 0.12;
+        peek.style.transform = `translate3d(${(peekPos.x + 28).toFixed(1)}px,${(peekPos.y - peek.offsetHeight / 2).toFixed(1)}px,0)`;
+        peekInner.style.setProperty('--pry', clamp(dx * 0.12, -14, 14).toFixed(2) + 'deg');
+        peekInner.style.setProperty('--prx', clamp(-dy * 0.12, -10, 10).toFixed(2) + 'deg');
+        peekInner.style.setProperty('--ps', peekPos.on ? 1 : 0.9);
+      }
     }
 
     const dr = defile.getBoundingClientRect();

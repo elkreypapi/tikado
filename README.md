@@ -12,11 +12,11 @@ python3 -m http.server 8000
 - `css/style.css` — styles, palette et scènes 3D
 - `js/catalog.js` — le catalogue (une ligne par article)
 - `js/main.js` — parallaxe, défilé 3D, boutique, sélection, Cercle, votes
-- `assets/products/` — photos produits (`thumb/` = vignettes 480 px)
+- `assets/products/` — photos produits (`thumb/` = vignettes 640 px)
 
 ## Ajouter ou modifier un article
 
-1. Déposer la photo en WebP dans `assets/products/` (≈ 900 px de large) et sa vignette dans `assets/products/thumb/`, sous le même nom, par exemple `robes-58.webp`.
+1. Déposer la photo en WebP dans `assets/products/` (taille d’origine, sans agrandissement) et sa vignette dans `assets/products/thumb/`, sous le même nom, par exemple `robes-58.webp`.
 2. Ajouter une ligne dans `js/catalog.js` : `{"id": "robes-58", "cat": "robes", "name": "Nom de l'article", "r": 0.75}` (`r` = largeur ÷ hauteur de la photo).
 
 Univers disponibles : `robes`, `ensembles`, `tops`, `homme`, `sacs`, `lingerie`.

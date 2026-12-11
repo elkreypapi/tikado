@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TIKADO — Ton style. Tes envies. Ton budget.</title>
-<meta name="claude:search" content="Site vitrine de TIKADO, boutique de mode accessible en Haïti : robes, ensembles, tops, sacs, mode homme et lingerie. Le visiteur parcourt un défilé 3D, filtre le catalogue, compose sa sélection, simule l'achat groupé TIKADO Cercle et vote pour la prochaine collection. Page en français, tons terracotta et crème, avec effets de parallaxe et de profondeur 3D.">
+<meta name="claude:search" content="Site vitrine de TIKADO, boutique de mode accessible en Haïti : robes, ensembles, tops, sacs, mode homme et lingerie. Le visiteur parcourt un défilé 3D, filtre la collection, compose sa sélection, simule l'achat groupé TIKADO Cercle et vote pour la prochaine collection. Page en français, minimaliste et éditoriale, fond ivoire, typographie fine, effets de parallaxe et de profondeur 3D.">
 <meta name="description" content="TIKADO — robes, ensembles, sacs et essentiels choisis avec goût et pensés pour ton budget. Découvre la collection, compose ta sélection et rejoins le Cercle.">
-<meta name="theme-color" content="#C65A3A">
+<meta name="theme-color" content="#FAF7F2">
 <link rel="preload" href="assets/fonts/fraunces-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/style.css">
@@ -16,33 +16,19 @@
 
 <div class="scroll-progress" aria-hidden="true"><span></span></div>
 
-<div class="topbar">
-  <div class="topbar-track">
-    <span>Nouvelle collection en ligne</span><i>✦</i>
-    <span>Ton style. Tes envies. Ton budget.</span><i>✦</i>
-    <span>TIKADO Cercle : plus on est nombreux, plus le prix baisse</span><i>✦</i>
-    <span>Nouvelle collection en ligne</span><i>✦</i>
-    <span>Ton style. Tes envies. Ton budget.</span><i>✦</i>
-    <span>TIKADO Cercle : plus on est nombreux, plus le prix baisse</span><i>✦</i>
-  </div>
-</div>
-
 <header class="nav" id="nav">
   <div class="wrap nav-inner">
     <a class="brand" href="#accueil" aria-label="TIKADO — accueil"><img src="assets/logo.png" alt="TIKADO" width="895" height="193"></a>
     <nav class="links" id="links" aria-label="Navigation principale">
       <a href="#univers">Univers</a>
       <a href="#defile">Défilé</a>
-      <a href="#boutique">Boutique</a>
-      <a href="#histoire">Notre histoire</a>
+      <a href="#boutique">Collection</a>
+      <a href="#histoire">Histoire</a>
       <a href="#cercle">Cercle</a>
       <a href="#choix">Choix</a>
     </nav>
     <div class="nav-actions">
-      <button class="basket" id="openDrawer" type="button" aria-haspopup="dialog">
-        <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.9c0 5.4-7.5 10-7.5 10Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
-        <span class="basket-label">Sélection</span> <b id="cartCount">0</b>
-      </button>
+      <button class="basket" id="openDrawer" type="button" aria-haspopup="dialog">Sélection <span>(<b id="cartCount">0</b>)</span></button>
       <button class="burger" id="burger" type="button" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="links"><span></span><span></span></button>
     </div>
   </div>
@@ -52,147 +38,122 @@
 
 <!-- ============ HERO ============ -->
 <section class="hero" id="accueil">
-  <div class="hero-bg" aria-hidden="true">
-    <div class="orb orb-a" data-depth="-0.18"></div>
-    <div class="orb orb-b" data-depth="0.12"></div>
-    <div class="grain"></div>
-  </div>
-
   <div class="wrap hero-grid">
     <div class="hero-copy">
-      <span class="eyebrow reveal">Une nouvelle façon de faire du shopping</span>
-      <h1 class="reveal" style="--d:.08s">
-        <span class="line">Ton style.</span>
-        <span class="line">Tes envies.</span>
-        <span class="line"><em>Ton budget.</em></span>
+      <span class="label reveal">Mode accessible — Haïti</span>
+      <h1>
+        <span class="mask"><span>Ton style.</span></span>
+        <span class="mask"><span>Tes envies.</span></span>
+        <span class="mask"><span><em>Ton budget.</em></span></span>
       </h1>
-      <p class="lead reveal" style="--d:.16s">Des robes, des ensembles, des sacs et les essentiels du quotidien, choisis avec goût et pensés pour ton budget. Découvre, vote, et imagine avec nous le commerce de demain.</p>
-      <div class="actions reveal" style="--d:.24s">
-        <a class="btn" href="#boutique"><span>Découvrir la boutique</span><i aria-hidden="true">→</i></a>
-        <a class="btn ghost" href="#cercle"><span>Explorer le Cercle</span></a>
+      <p class="lead reveal" style="--d:.5s">Des robes, des ensembles, des sacs et les essentiels du quotidien, choisis avec goût et pensés pour ton budget.</p>
+      <div class="actions reveal" style="--d:.6s">
+        <a class="btn" href="#boutique">Découvrir la collection</a>
+        <a class="tlink" href="#cercle">Explorer le Cercle</a>
       </div>
-      <dl class="stats reveal" style="--d:.32s">
-        <div><dt data-count="0" id="statPieces">0</dt><dd>pièces à découvrir</dd></div>
-        <div><dt data-count="6">6</dt><dd>univers</dd></div>
-        <div><dt>1</dt><dd>Cercle pour payer moins</dd></div>
-      </dl>
     </div>
 
     <div class="stage" id="stage" aria-hidden="true">
       <div class="stage-inner" id="stageInner">
-        <div class="s-arch"></div>
-        <div class="s-ring"></div>
-        <div class="s-sphere"></div>
-
-        <figure class="s-card s-main" style="--x:50%;--y:52%;--z:0px;--r:0deg;--w:44%"><div class="float" style="--fd:7s"><img src="assets/products/robes-21.webp" alt="" width="900" height="1200" fetchpriority="high"></div></figure>
-        <figure class="s-card" style="--x:12%;--y:27%;--z:150px;--r:-8deg;--w:26%"><div class="float" style="--fd:6s;--fo:-2s"><img src="assets/products/thumb/sacs-01.webp" alt="" width="480" height="480"></div></figure>
-        <figure class="s-card" style="--x:90%;--y:21%;--z:-170px;--r:7deg;--w:30%"><div class="float" style="--fd:8s;--fo:-1s"><img src="assets/products/thumb/robes-14.webp" alt="" width="480" height="640"></div></figure>
-        <figure class="s-card" style="--x:89%;--y:78%;--z:120px;--r:6deg;--w:25%"><div class="float" style="--fd:6.5s;--fo:-3s"><img src="assets/products/thumb/homme-05.webp" alt="" width="480" height="640"></div></figure>
-        <figure class="s-card" style="--x:9%;--y:79%;--z:-100px;--r:-6deg;--w:27%"><div class="float" style="--fd:7.5s;--fo:-4s"><img src="assets/products/thumb/sacs-05.webp" alt="" width="480" height="480"></div></figure>
-
-        <div class="s-chip" style="--x:25%;--y:6%;--z:230px"><div class="float" style="--fd:5s"><b>✦</b> Nouveautés</div></div>
-        <div class="s-chip dark" style="--x:74%;--y:96%;--z:250px"><div class="float" style="--fd:5.5s;--fo:-2s">Pensé pour ton budget <b>♡</b></div></div>
-        <svg class="s-smile" style="--x:66%;--y:8%;--z:190px" viewBox="0 0 120 70" aria-hidden="true"><circle cx="14" cy="14" r="9"/><circle cx="106" cy="14" r="9"/><path d="M14 22c4 26 22 38 46 38s42-12 46-38" fill="none" stroke-width="9" stroke-linecap="round"/></svg>
+        <span class="s-arch"></span>
+        <figure class="s-img s-a"><img src="assets/products/robes-21.webp" alt="" width="977" height="1268" fetchpriority="high"></figure>
+        <figure class="s-img s-b"><img src="assets/products/thumb/sacs-09.webp" alt="" width="640" height="676"></figure>
+        <figure class="s-img s-c"><img src="assets/products/thumb/homme-06.webp" alt="" width="640" height="822"></figure>
+        <span class="s-cap">N° 21 — Robe plissé soleil</span>
       </div>
     </div>
   </div>
 
-  <a class="scroll-hint" href="#univers" aria-label="Faire défiler"><span></span>Défiler</a>
+  <div class="wrap hero-foot">
+    <span><b id="statPieces">0</b> pièces</span>
+    <span>Six univers</span>
+    <a href="#univers" class="hero-scroll">Défiler <i aria-hidden="true"></i></a>
+  </div>
 </section>
 
-<!-- ============ MARQUEE ============ -->
-<div class="marquee" aria-hidden="true">
-  <div class="marquee-track" data-marquee>
-    <span>Robes</span><i>◡</i><span><em>Ensembles</em></span><i>◡</i><span>Sacs</span><i>◡</i><span><em>Tops</em></span><i>◡</i><span>Homme</span><i>◡</i><span><em>Lingerie</em></span><i>◡</i>
-    <span>Robes</span><i>◡</i><span><em>Ensembles</em></span><i>◡</i><span>Sacs</span><i>◡</i><span><em>Tops</em></span><i>◡</i><span>Homme</span><i>◡</i><span><em>Lingerie</em></span><i>◡</i>
-  </div>
-</div>
-
 <!-- ============ UNIVERS ============ -->
-<section class="section univers" id="univers">
+<section class="section" id="univers">
   <div class="wrap">
-    <div class="section-head">
-      <div>
-        <span class="eyebrow reveal">Les univers TIKADO</span>
-        <h2 class="reveal" style="--d:.06s">Toujours une <em>bonne trouvaille.</em></h2>
-      </div>
-      <p class="muted reveal" style="--d:.12s">Six univers, une même idée : te faire plaisir sans faire exploser ton budget. Survole une carte pour entrer dans l'univers.</p>
-    </div>
-    <div class="cats" id="cats"></div>
+    <header class="head">
+      <span class="label reveal">01 — Les univers</span>
+      <h2 class="reveal" style="--d:.06s">Toujours une <em>bonne trouvaille.</em></h2>
+    </header>
+    <div class="index" id="cats"></div>
   </div>
+  <div class="peek" id="peek" aria-hidden="true"></div>
 </section>
 
 <!-- ============ DÉFILÉ 3D ============ -->
 <section class="defile" id="defile" aria-label="Le défilé TIKADO en 3D">
   <div class="defile-sticky">
-    <div class="defile-word" aria-hidden="true" data-defile-word>Défilé</div>
-    <div class="wrap defile-head">
-      <span class="eyebrow">Le défilé</span>
+    <header class="wrap defile-head">
+      <span class="label">02 — Le défilé</span>
       <h2>La collection <em>tourne autour de toi.</em></h2>
-    </div>
+    </header>
     <div class="ring-stage" id="ringStage">
       <div class="ring" id="ring"></div>
     </div>
-    <div class="defile-foot">
-      <button class="round" id="ringPrev" type="button" aria-label="Pièce précédente">←</button>
+    <div class="wrap defile-foot">
+      <button class="tlink" id="ringPrev" type="button" aria-label="Pièce précédente">← Précédent</button>
       <div class="defile-caption" aria-live="polite">
-        <small id="ringCat">—</small>
-        <strong id="ringName">—</strong>
         <span id="ringIdx">01 / 12</span>
+        <strong id="ringName">—</strong>
+        <small id="ringCat">—</small>
       </div>
-      <button class="round" id="ringNext" type="button" aria-label="Pièce suivante">→</button>
+      <button class="tlink" id="ringNext" type="button" aria-label="Pièce suivante">Suivant →</button>
     </div>
-    <p class="defile-hint">Défile, glisse ou utilise les flèches · clique sur une pièce pour l'aperçu</p>
   </div>
 </section>
 
-<!-- ============ BOUTIQUE ============ -->
-<section class="section tint boutique" id="boutique">
+<!-- ============ COLLECTION ============ -->
+<section class="section" id="boutique">
   <div class="wrap">
-    <div class="section-head">
+    <header class="head head-row">
       <div>
-        <span class="eyebrow reveal">La sélection TIKADO</span>
+        <span class="label reveal">03 — La collection</span>
         <h2 class="reveal" style="--d:.06s">Les pièces <em>à découvrir.</em></h2>
-        <p class="muted reveal" style="--d:.12s"><span id="shopCount">0</span> pièces · prix et disponibilités communiqués à la commande.</p>
       </div>
-      <div class="filters reveal" id="filters" role="group" aria-label="Filtrer par univers" style="--d:.16s"></div>
-    </div>
+      <div class="filters reveal" id="filters" role="group" aria-label="Filtrer par univers" style="--d:.12s"></div>
+    </header>
     <div class="products" id="products"></div>
     <div class="more-row">
-      <button class="btn ghost" id="loadMore" type="button"><span>Voir plus de pièces</span></button>
-      <span class="muted" id="shownInfo"></span>
+      <span class="label" id="shownInfo"></span>
+      <button class="btn ghost" id="loadMore" type="button">Voir plus de pièces</button>
     </div>
+  </div>
+</section>
+
+<!-- ============ MANIFESTE ============ -->
+<section class="manifesto" aria-label="La philosophie TIKADO">
+  <figure class="m-img m-1" data-depth="-0.2"><img src="assets/products/thumb/robes-46.webp" alt="" loading="lazy"></figure>
+  <figure class="m-img m-2" data-depth="0.14"><img src="assets/products/thumb/sacs-20.webp" alt="" loading="lazy"></figure>
+  <div class="wrap">
+    <span class="label reveal">La philosophie TIKADO</span>
+    <blockquote class="reveal" style="--d:.08s">Le goût n'a pas besoin <em>d'être un luxe.</em></blockquote>
   </div>
 </section>
 
 <!-- ============ HISTOIRE ============ -->
 <section class="section histoire" id="histoire">
   <div class="wrap histoire-grid">
-    <div class="h-visual">
-      <div class="h-arch"><img src="assets/boutique.webp" alt="La boutique TIKADO, terracotta et beige" width="1100" height="825" loading="lazy" data-inner-parallax></div>
-      <figure class="h-float h-f1" data-depth="-0.22"><img src="assets/products/thumb/sacs-21.webp" alt="" loading="lazy"></figure>
-      <figure class="h-float h-f2" data-depth="0.16"><img src="assets/products/thumb/robes-37.webp" alt="" loading="lazy"></figure>
-      <div class="h-quote" data-depth="-0.1"><span>La philosophie TIKADO</span><strong>Le goût n'a pas besoin d'être un luxe.</strong></div>
-    </div>
+    <div class="h-frame"><img src="assets/boutique.webp" alt="La boutique TIKADO, terracotta et beige" width="1100" height="825" loading="lazy" data-inner-parallax></div>
     <div class="h-text">
-      <span class="eyebrow reveal">Notre histoire</span>
+      <span class="label reveal">04 — Notre histoire</span>
       <h2 class="reveal" style="--d:.06s">Une marque qui part <em>de tes envies.</em></h2>
-      <p class="muted reveal" style="--d:.12s">Chez TIKADO, nous croyons que chacun mérite de trouver des choses qui lui plaisent, lui sont utiles et correspondent à son budget. Notre ambition : une expérience d'achat plus simple, plus transparente et plus participative.</p>
-      <p class="muted reveal" style="--d:.18s">Parce que les meilleurs produits sont ceux que les gens ont vraiment envie d'acheter.</p>
-      <a class="btn ghost reveal" style="--d:.24s" href="#choix"><span>Participe à nos choix</span><i aria-hidden="true">→</i></a>
+      <p class="reveal" style="--d:.12s">Chez TIKADO, nous croyons que chacun mérite de trouver des choses qui lui plaisent, lui sont utiles et correspondent à son budget. Notre ambition : une expérience d'achat plus simple, plus transparente et plus participative.</p>
+      <p class="reveal" style="--d:.18s">Parce que les meilleurs produits sont ceux que les gens ont vraiment envie d'acheter.</p>
+      <a class="tlink reveal" style="--d:.24s" href="#choix">Participe à nos choix</a>
     </div>
   </div>
 </section>
 
 <!-- ============ CERCLE ============ -->
 <section class="section cercle" id="cercle">
-  <div class="cercle-rings" aria-hidden="true"><span data-depth="-0.12"></span><span data-depth="0.08"></span><span data-depth="-0.05"></span></div>
   <div class="wrap cercle-grid">
     <div>
-      <span class="eyebrow reveal">Le concept signature</span>
-      <h2 class="reveal" style="--d:.06s">TIKADO <em>Cercle</em></h2>
-      <h3 class="reveal" style="--d:.1s">Tu choisis. On rassemble. Le prix baisse.</h3>
-      <p class="muted reveal" style="--d:.14s">Un projet d'achat collectif : lorsque plusieurs personnes veulent le même article, nous regroupons les commandes pour réduire les coûts. Tu connais le palier, le prix et les conditions avant de t'engager.</p>
+      <span class="label reveal">05 — TIKADO Cercle</span>
+      <h2 class="reveal" style="--d:.06s">Tu choisis. On rassemble. <em>Le prix baisse.</em></h2>
+      <p class="reveal" style="--d:.12s">Lorsque plusieurs personnes veulent le même article, nous regroupons les commandes pour réduire les coûts. Tu connais le palier, le prix et les conditions avant de t'engager.</p>
       <ol class="steps reveal" style="--d:.18s">
         <li><b>01</b><span>Tu choisis une pièce éligible au Cercle.</span></li>
         <li><b>02</b><span>D'autres personnes rejoignent la même commande.</span></li>
@@ -200,39 +161,37 @@
       </ol>
     </div>
 
-    <div class="sim reveal" data-tilt data-tilt-max="5" style="--d:.1s">
-      <div class="sim-dial">
+    <div class="sim reveal" style="--d:.1s">
+      <div class="sim-dial" data-tilt data-tilt-max="6">
         <div class="dots" id="dots"></div>
         <div class="dial-center">
-          <small>Prix simulé par article</small>
+          <small class="label">Prix simulé</small>
           <div class="big-price" id="price">1 350 HTG</div>
           <span class="save" id="save"></span>
         </div>
       </div>
-      <div class="sim-body">
-        <div class="sim-head">
-          <label for="qty">Commandes regroupées</label>
-          <b><span id="qtyLabel">18</span> / 30</b>
-        </div>
-        <input type="range" id="qty" min="1" max="30" value="18">
-        <div class="tiers" id="tierBox"></div>
-        <p class="note" id="next"></p>
-        <p class="demo-warning">Simulation de principe : ces paliers illustrent le fonctionnement du Cercle et ne constituent pas une offre réelle.</p>
+      <div class="sim-head">
+        <label for="qty" class="label">Commandes regroupées</label>
+        <span><b id="qtyLabel">18</b> / 30</span>
       </div>
+      <input type="range" id="qty" min="1" max="30" value="18">
+      <div class="tiers" id="tierBox"></div>
+      <p class="note" id="next"></p>
+      <p class="note fine">Simulation de principe : ces paliers illustrent le fonctionnement du Cercle et ne constituent pas une offre réelle.</p>
     </div>
   </div>
 </section>
 
 <!-- ============ CHOIX ============ -->
-<section class="section tint choix" id="choix">
+<section class="section" id="choix">
   <div class="wrap">
-    <div class="section-head">
+    <header class="head head-row">
       <div>
-        <span class="eyebrow reveal">TIKADO Choix</span>
-        <h2 class="reveal" style="--d:.06s">La prochaine collection ? <em>C'est aussi toi.</em></h2>
+        <span class="label reveal">06 — TIKADO Choix</span>
+        <h2 class="reveal" style="--d:.06s">La prochaine collection&nbsp;? <em>C'est aussi toi.</em></h2>
       </div>
-      <p class="muted reveal" style="--d:.12s">Vote pour la famille de produits que tu aimerais voir arriver en premier chez TIKADO. Un vote par visiteur, modifiable à tout moment.</p>
-    </div>
+      <p class="side reveal" style="--d:.12s">Vote pour la famille de produits que tu aimerais voir arriver en premier. Un vote par visiteur, modifiable à tout moment.</p>
+    </header>
     <div class="vote-grid" id="voteGrid"></div>
   </div>
 </section>
@@ -240,12 +199,14 @@
 <!-- ============ ENGAGEMENTS ============ -->
 <section class="section engagements">
   <div class="wrap">
-    <span class="eyebrow reveal">Les engagements TIKADO</span>
-    <h2 class="reveal" style="--d:.06s">Simple, clair et <em>accessible.</em></h2>
+    <header class="head">
+      <span class="label reveal">Nos engagements</span>
+      <h2 class="reveal" style="--d:.06s">Simple, clair et <em>accessible.</em></h2>
+    </header>
     <div class="trust">
-      <div class="reveal" data-tilt data-tilt-max="7"><b>01</b><h3>Des prix transparents</h3><p class="muted">Un prix lisible, sans mauvaise surprise au moment de commander.</p></div>
-      <div class="reveal" data-tilt data-tilt-max="7" style="--d:.08s"><b>02</b><h3>Une sélection réfléchie</h3><p class="muted">Des produits choisis selon les besoins et les envies des clients.</p></div>
-      <div class="reveal" data-tilt data-tilt-max="7" style="--d:.16s"><b>03</b><h3>Une relation humaine</h3><p class="muted">Des informations claires et un accompagnement sur les commandes.</p></div>
+      <div class="reveal"><b>01</b><h3>Des prix transparents</h3><p>Un prix lisible, sans mauvaise surprise au moment de commander.</p></div>
+      <div class="reveal" style="--d:.08s"><b>02</b><h3>Une sélection réfléchie</h3><p>Des produits choisis selon les besoins et les envies des clients.</p></div>
+      <div class="reveal" style="--d:.16s"><b>03</b><h3>Une relation humaine</h3><p>Des informations claires et un accompagnement sur les commandes.</p></div>
     </div>
   </div>
 </section>
@@ -253,39 +214,38 @@
 </main>
 
 <footer class="footer">
-  <div class="footer-word" aria-hidden="true"><img src="assets/logo.png" alt="" data-footer-word loading="lazy"></div>
-  <div class="wrap footgrid">
-    <div>
-      <img class="foot-logo" src="assets/logo.png" alt="TIKADO" width="895" height="193" loading="lazy">
+  <div class="wrap">
+    <div class="foot-top">
+      <img class="foot-logo" src="assets/logo.png" alt="TIKADO" width="895" height="193" loading="lazy" data-footer-word>
+    </div>
+    <div class="footgrid">
       <p>Ton style. Tes envies. Ton budget.<br>Une nouvelle vision du shopping accessible en Haïti.</p>
+      <div>
+        <span class="label">Explorer</span>
+        <p><a href="#boutique">Collection</a><br><a href="#defile">Le défilé</a><br><a href="#cercle">TIKADO Cercle</a><br><a href="#choix">TIKADO Choix</a></p>
+      </div>
+      <div>
+        <span class="label">Informations</span>
+        <p>Coordonnées, conditions de vente, politique de retour et modes de livraison seront publiés avant l'ouverture des commandes en ligne.</p>
+      </div>
     </div>
-    <div>
-      <strong>Explorer</strong>
-      <p><a href="#boutique">Boutique</a><br><a href="#defile">Le défilé</a><br><a href="#cercle">TIKADO Cercle</a><br><a href="#choix">TIKADO Choix</a></p>
-    </div>
-    <div>
-      <strong>Informations</strong>
-      <p>Coordonnées, conditions de vente, politique de retour et modes de livraison seront publiés avant l'ouverture des commandes en ligne.</p>
-    </div>
+    <div class="foot-bottom"><small>© <span id="year">2026</span> TIKADO</small><a href="#accueil">Retour en haut ↑</a></div>
   </div>
-  <div class="wrap foot-bottom"><small>© <span id="year">2026</span> TIKADO · Tous droits réservés.</small><a href="#accueil">Retour en haut ↑</a></div>
 </footer>
 
 <!-- Aperçu produit -->
 <dialog class="quick" id="quick" aria-labelledby="qName">
-  <button class="close" type="button" data-close aria-label="Fermer">×</button>
+  <button class="close" type="button" data-close aria-label="Fermer">Fermer</button>
   <div class="quick-grid">
     <div class="quick-media" id="qMedia"><img id="qImg" alt=""></div>
     <div class="quick-info">
-      <small id="qCat"></small>
+      <span class="label" id="qCat"></span>
       <h3 id="qName"></h3>
       <p class="q-price">Prix à confirmer</p>
-      <p class="muted">Ajoute cette pièce à ta sélection pour la retrouver facilement et nous la communiquer au moment de commander.</p>
-      <div class="actions">
-        <button class="btn" id="qAdd" type="button"><span>Ajouter à ma sélection</span><i aria-hidden="true">+</i></button>
-      </div>
+      <p>Ajoute cette pièce à ta sélection pour la retrouver facilement et nous la communiquer au moment de commander.</p>
+      <button class="btn" id="qAdd" type="button">Ajouter à ma sélection</button>
       <ul class="q-list">
-        <li>Tailles et coloris disponibles confirmés à la commande</li>
+        <li>Tailles et coloris confirmés à la commande</li>
         <li>Éligible à TIKADO Cercle selon les quantités</li>
       </ul>
     </div>
@@ -296,13 +256,13 @@
 <dialog class="drawer" id="drawer" aria-labelledby="drawerTitle">
   <div class="drawer-head">
     <h3 id="drawerTitle">Ma sélection</h3>
-    <button class="close" type="button" data-close aria-label="Fermer">×</button>
+    <button class="close" type="button" data-close aria-label="Fermer">Fermer</button>
   </div>
   <div class="drawer-list" id="drawerList"></div>
   <div class="drawer-foot">
-    <p class="muted" id="drawerNote">Copie ta sélection pour nous l'envoyer au moment de commander.</p>
-    <button class="btn" id="copySel" type="button"><span>Copier ma sélection</span></button>
-    <button class="link" id="clearSel" type="button">Tout retirer</button>
+    <p>Copie ta sélection pour nous l'envoyer au moment de commander.</p>
+    <button class="btn" id="copySel" type="button">Copier ma sélection</button>
+    <button class="tlink" id="clearSel" type="button">Tout retirer</button>
   </div>
 </dialog>
 
