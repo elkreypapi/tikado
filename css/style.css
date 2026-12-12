@@ -94,7 +94,7 @@ p{color:var(--muted);max-width:46ch}
    ========================================================== */
 .defile{height:340vh;background:var(--paper);position:relative}
 .defile-sticky{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;padding:calc(var(--nav-h) + 10px) 0 clamp(14px,2.6vh,28px)}
-.hint{position:absolute;right:var(--gut);top:calc(var(--nav-h) + 18px);z-index:3;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);max-width:none}
+.hint{position:absolute;right:var(--gut);bottom:clamp(20px,3.4vh,36px);z-index:3;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted);max-width:none}
 .ring-stage{position:relative;flex:1;min-height:0;perspective:1700px;perspective-origin:50% 46%;cursor:grab;touch-action:pan-y;user-select:none}
 .ring-stage.dragging{cursor:grabbing}
 .ring{position:absolute;left:50%;top:50%;width:0;height:0;transform-style:preserve-3d;will-change:transform}

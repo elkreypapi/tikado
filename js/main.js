@@ -250,7 +250,7 @@
 
   function sizeRing() {
     const h = ringStage.clientHeight, w = ringStage.clientWidth;
-    const iw = Math.round(clamp(Math.min(h / 1.42, w * (w < 700 ? 0.74 : 0.5)), 130, 420));
+    const iw = Math.round(clamp(Math.min(h / 1.43, w * (w < 700 ? 0.86 : 0.5)), 130, 540));
     ringState.rad = Math.round(iw / 2 / Math.tan(Math.PI / N) * 1.14);
     ring.style.setProperty('--iw', iw + 'px');
     ring.style.setProperty('--rad', ringState.rad + 'px');
@@ -294,7 +294,7 @@
     // aimantation douce sur la pièce la plus proche une fois le mouvement terminé
     if (!ringState.dragging && now - ringState.lastMove > 260) target = Math.round(target / STEP) * STEP;
     ringState.cur = reduced ? target : lerp(ringState.cur, target, 0.09);
-    ring.style.transform = `translateZ(${-ringState.rad}px) rotateX(${(-3 - ringPtr.y * 3).toFixed(2)}deg) rotateY(${(-ringState.cur + ringPtr.x * 5).toFixed(3)}deg)`;
+    ring.style.transform = `translateY(${(-ringState.rad * 0.052).toFixed(1)}px) translateZ(${-ringState.rad}px) rotateX(${(-3 - ringPtr.y * 3).toFixed(2)}deg) rotateY(${(-ringState.cur + ringPtr.x * 5).toFixed(3)}deg)`;
     const front = ((Math.round(ringState.cur / STEP) % N) + N) % N;
     ringItems.forEach((it, i) => {
       const a = (i * STEP - ringState.cur) * Math.PI / 180;
