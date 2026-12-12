@@ -326,3 +326,17 @@ dialog::backdrop{background:rgba(13,20,17,.45);backdrop-filter:blur(3px);-webkit
   .h-beat{position:static;opacity:1;translate:none;margin-bottom:14px}
   .defile-sticky{position:relative}
 }
+
+/* ---------- éléments pilotés par l'administration ---------- */
+[hidden]{display:none!important}
+.annonce{display:block;background:var(--deep);color:#fff;text-align:center;font-size:11px;letter-spacing:.18em;text-transform:uppercase;padding:10px var(--gut);line-height:1.5}
+.annonce em{font-style:normal;color:var(--gold)}
+.p-media{position:relative}
+.p-badge{position:absolute;left:12px;top:12px;z-index:2;background:var(--paper);color:var(--green);font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 10px}
+.p-badge.out{background:var(--ink);color:#fff}
+.p-meta small s,.q-price s{color:var(--muted);opacity:.7;margin-right:2px}
+.p-meta small .prix,.q-price .prix{font-weight:500;color:var(--ink)}
+.d-total{width:100%;display:flex;justify-content:space-between;font-size:13px;border-top:1px solid var(--line);padding-top:14px}
+.d-total b{font-weight:500}
+#waSel{background:var(--green);border-color:var(--green);color:#fff;text-align:center;text-decoration:none}
+.apercu-tag{position:fixed;left:50%;bottom:18px;translate:-50% 0;z-index:90;background:var(--ink);color:#fff;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:10px 16px;pointer-events:none}

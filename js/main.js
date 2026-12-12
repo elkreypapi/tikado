@@ -14,16 +14,18 @@
 
   const CATALOG = window.TIKADO_CATALOG || [];
   const byId = Object.fromEntries(CATALOG.map(p => [p.id, p]));
-  const CATS = {
-    robes:     { label: 'Robes',           text: 'Du cocktail à la soirée, des coupes qui te mettent en valeur.', cover: 'robes-46' },
-    sacs:      { label: 'Sacs',            text: 'Les détails qui font toute la différence.',                      cover: 'sacs-18' },
-    ensembles: { label: 'Ensembles & bas', text: 'Combinaisons, jupes et ensembles prêts à sortir.',               cover: 'ensembles-03' },
-    tops:      { label: 'Tops',            text: 'Les hauts qui changent une tenue.',                              cover: 'tops-09' },
-    homme:     { label: 'Homme',           text: 'T-shirts et polos faciles à porter.',                            cover: 'homme-08' },
-    lingerie:  { label: 'Lingerie',        text: 'Dentelle délicate, petits prix.',                                cover: 'lingerie-04' },
-  };
-  const img = id => `assets/products/${id}.webp`;
-  const thumb = id => `assets/products/thumb/${id}.webp`;
+  const CFG = window.TIKADO_CFG || { cats: {}, layout: { page: 12, sort: 'mixed' }, shop: {}, texts: {}, ring: [], tunnel: [], fmt: x => x };
+  const CATS = CFG.cats, SHOP = CFG.shop;
+  const img = id => (byId[id] && byId[id].img) || `assets/products/${id}.webp`;
+  const thumb = id => (byId[id] && (byId[id].th || byId[id].img)) || `assets/products/thumb/${id}.webp`;
+  const nf = n => Math.round(n).toLocaleString('fr-FR').replace(/\u202f|\u00a0/g, ' ');
+  const hasPrice = p => SHOP.showPrices !== false && p.price > 0;
+  const money = n => `${nf(n)} ${SHOP.symbol || 'HTG'}` + (SHOP.showUsd && SHOP.usdRate > 0 ? ` · ${(n / SHOP.usdRate).toFixed(2)} $` : '');
+  const priceText = p => hasPrice(p) ? money(p.price) : (SHOP.noPrice || 'Prix à confirmer');
+  const priceHTML = p => hasPrice(p) ? (p.old > p.price ? `<s>${nf(p.old)}</s> ` : '') + `<b class="prix">${money(p.price)}</b>` : esc(SHOP.noPrice || 'Prix à confirmer');
+  const soldOut = p => p.stock === 0 || p.badge === 'Épuisé';
+  const badge = p => { const b = soldOut(p) ? 'Épuisé' : p.badge || (p.old > p.price && hasPrice(p) ? 'Promo' : ''); return b ? `<span class="p-badge${b === 'Épuisé' ? ' out' : ''}">${esc(b)}</span>` : ''; };
+  const pos = p => p.pos ? ` style="object-position:${esc(p.pos)}"` : '';
   const esc = s => s.replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 
   /* ---------- stockage local (peut être indisponible) ---------- */
@@ -92,23 +94,35 @@
     else { selection.push(id); toast(`${p.name} ajouté à ta sélection`); }
     syncSelection(true);
   }
+  const selTotal = $('#selTotal'), waSel = $('#waSel');
+  function selText() {
+    const priced = selection.map(id => byId[id]).filter(hasPrice);
+    return (SHOP.waIntro || 'Ma sélection TIKADO :') + '\n' + selection.map(id => `• ${byId[id].name} (réf. ${id})` + (hasPrice(byId[id]) ? ` — ${nf(byId[id].price)} ${SHOP.symbol || 'HTG'}` : '')).join('\n')
+      + (priced.length ? `\nTotal indicatif : ${nf(priced.reduce((t, p) => t + p.price, 0))} ${SHOP.symbol || 'HTG'}` : '');
+  }
   function renderDrawer() {
     if (!selection.length) {
       drawerList.innerHTML = '<div class="d-empty"><p>Ta sélection est vide.<br>Ajoute tes coups de cœur avec le bouton +.</p></div>';
     } else {
       drawerList.innerHTML = selection.map(id => {
         const p = byId[id];
-        return `<div class="d-item"><img src="${thumb(id)}" alt="" loading="lazy"><div><small>${CATS[p.cat].label}</small><b>${esc(p.name)}</b></div><button type="button" data-remove="${id}" aria-label="Retirer ${esc(p.name)}">×</button></div>`;
+        return `<div class="d-item"><img src="${thumb(id)}" alt="" loading="lazy"><div><small>${CATS[p.cat].label} · ${priceText(p)}</small><b>${esc(p.name)}</b></div><button type="button" data-remove="${id}" aria-label="Retirer ${esc(p.name)}">×</button></div>`;
       }).join('');
     }
     $('#copySel').disabled = !selection.length;
+    const priced = selection.map(id => byId[id]).filter(hasPrice);
+    selTotal.hidden = !priced.length;
+    selTotal.innerHTML = `Total indicatif <b>${money(priced.reduce((t, p) => t + p.price, 0))}</b>`;
+    const wa = (SHOP.whatsapp || '').replace(/\D/g, '');
+    waSel.hidden = !(wa && SHOP.waButton !== false && selection.length);
+    if (!waSel.hidden) waSel.href = `https://wa.me/${wa}?text=${encodeURIComponent(selText())}`;
     $('#clearSel').hidden = !selection.length;
   }
   basket.addEventListener('click', () => { renderDrawer(); drawer.showModal(); });
   drawerList.addEventListener('click', e => { const b = e.target.closest('[data-remove]'); if (b) toggleSel(b.dataset.remove); });
   $('#clearSel').addEventListener('click', () => { selection = []; syncSelection(true); });
   $('#copySel').addEventListener('click', async () => {
-    const text = 'Ma sélection TIKADO :\n' + selection.map(id => `• ${byId[id].name} (réf. ${id})`).join('\n');
+    const text = selText();
     try { await navigator.clipboard.writeText(text); toast('Sélection copiée — colle-la dans ton message'); }
     catch { toast('Copie impossible sur cet appareil'); }
   });
@@ -134,6 +148,12 @@
     qImg.style.aspectRatio = p.r;
     $('#qCat').textContent = CATS[p.cat].label;
     $('#qName').textContent = p.name;
+    $('#qPrice').innerHTML = priceHTML(p);
+    const qd = $('#qDesc'), qs = $('#qSizes');
+    qd.hidden = !p.desc; qd.textContent = p.desc || '';
+    const opts = [p.sizes && `Tailles : ${p.sizes}`, p.colors && `Coloris : ${p.colors}`].filter(Boolean).join(' · ');
+    qs.hidden = !opts; qs.textContent = opts;
+    qImg.style.objectPosition = p.pos || '';
     updateQuickBtn();
     quick.showModal();
   }
@@ -189,9 +209,15 @@
   // ordre mélangé stable pour varier les univers dans « Tout »
   function seeded(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
   const rnd = seeded(11);
-  const MIXED = CATALOG.map(p => [rnd(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
+  const SORT = CFG.layout.sort || 'mixed';
+  const sorters = { 'price-asc': (a, b) => (a.price || 1e12) - (b.price || 1e12), 'price-desc': (a, b) => (b.price || 0) - (a.price || 0), name: (a, b) => a.name.localeCompare(b.name, 'fr') };
+  const arrange = arr => {
+    const base = SORT === 'mixed' ? arr.map(p => [rnd(), p]).sort((a, b) => a[0] - b[0]).map(x => x[1]) : SORT === 'recent' ? [...arr].reverse() : sorters[SORT] ? [...arr].sort(sorters[SORT]) : [...arr];
+    return [...base.filter(p => p.featured), ...base.filter(p => !p.featured)];   // les pièces en vedette passent devant
+  };
+  const MIXED = arrange(CATALOG);
 
-  const PAGE = 12;
+  const PAGE = Math.max(4, +CFG.layout.page || 12);
   const productsEl = $('#products'), filtersEl = $('#filters'), moreBtn = $('#loadMore'), shownInfo = $('#shownInfo');
   let filter = 'tous', shown = 0, list = MIXED;
 
@@ -203,13 +229,13 @@
     const on = selection.includes(p.id);
     return `<article class="p-card" data-tilt data-tilt-max="3.5" style="--i:${i}">
       <button class="p-media" type="button" data-quick="${p.id}" aria-label="Aperçu : ${esc(p.name)}">
-        <img src="${thumb(p.id)}" alt="${esc(p.name)}" loading="lazy" width="640" height="853">
-        <span class="p-view">Aperçu</span>
+        <img src="${thumb(p.id)}" alt="${esc(p.name)}" loading="lazy" width="640" height="853"${pos(p)}>
+        ${badge(p)}<span class="p-view">Aperçu</span>
       </button>
       <div class="p-meta">
         <h3>${esc(p.name)}</h3>
         <button class="p-add${on ? ' on' : ''}" type="button" data-id="${p.id}" aria-pressed="${on}" aria-label="Ajouter ${esc(p.name)} à ma sélection">${on ? '−' : '+'}</button>
-        <small>${CATS[p.cat].label} · Prix à confirmer</small>
+        <small>${CATS[p.cat].label} · ${priceHTML(p)}</small>
       </div>
     </article>`;
   }
@@ -226,7 +252,7 @@
   }
   function setFilter(f) {
     filter = f;
-    list = f === 'tous' ? MIXED : CATALOG.filter(p => p.cat === f);
+    list = f === 'tous' ? MIXED : (SORT === 'mixed' ? CATALOG.filter(p => p.cat === f) : MIXED.filter(p => p.cat === f));
     $$('.filter', filtersEl).forEach(b => { const a = b.dataset.filter === f; b.classList.toggle('active', a); b.setAttribute('aria-pressed', a); });
     productsEl.innerHTML = ''; shown = 0;
     renderMore();
@@ -241,7 +267,7 @@
   /* ==========================================================
      Défilé : anneau 3D
      ========================================================== */
-  const RING_IDS = ['robes-46', 'sacs-20', 'robes-37', 'homme-02', 'robes-21', 'sacs-18', 'ensembles-03', 'robes-40', 'tops-09', 'robes-03', 'sacs-09', 'robes-28'].filter(id => byId[id]);
+  const RING_IDS = CFG.ring;
   const defile = $('#defile'), ringStage = $('#ringStage'), ring = $('#ring');
   const N = RING_IDS.length, STEP = 360 / N;
   ring.innerHTML = RING_IDS.map((id, i) => `<button class="ring-item" type="button" data-quick="${id}" style="--a:${i * STEP}deg" aria-label="${esc(byId[id].name)}"><img src="${img(id)}" alt="" draggable="false"></button>`).join('');
@@ -317,12 +343,12 @@
   /* ==========================================================
      Galerie : traversée en profondeur
      ========================================================== */
-  const T_IDS = ['robes-02', 'sacs-02', 'ensembles-17', 'robes-14', 'homme-06', 'robes-53', 'sacs-07', 'tops-04', 'robes-26', 'lingerie-04', 'homme-04', 'robes-05', 'sacs-16', 'tops-06'].filter(id => byId[id]);
+  const T_IDS = CFG.tunnel;
   const tunnel = $('#galerie'), tunnelStage = $('#tunnelStage'), tunnelWorld = $('#tunnelWorld');
   const T_GAP = 620, T_START = 400, T_END = (T_IDS.length + 1) * T_GAP + 300, T_FRAMES = 9;
   tunnelWorld.innerHTML = Array.from({ length: T_FRAMES }, () => '<i class="t-frame" aria-hidden="true"></i>').join('')
     + T_IDS.map((id, i) => `<button class="t-item" type="button" data-quick="${id}" aria-label="Aperçu : ${esc(byId[id].name)}"><img src="${img(id)}" alt="" ${i < 4 ? '' : 'loading="lazy" '}draggable="false"><span>${esc(byId[id].name)}<b>${String(i + 1).padStart(2, '0')}</b></span></button>`).join('')
-    + `<blockquote class="t-quote"><small>La philosophie TIKADO</small>Le goût n'a pas besoin <em>d'être un luxe.</em></blockquote>`;
+    + `<blockquote class="t-quote"><small>${CFG.fmt(CFG.texts.quoteLabel || '')}</small>${CFG.fmt(CFG.texts.quote || '')}</blockquote>`;
   const tItems = $$('.t-item', tunnelWorld), tFrames = $$('.t-frame', tunnelWorld), tQuote = $('.t-quote', tunnelWorld);
   const tState = { cam: 0, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0, t0: performance.now(), intro: false, hover: false };
   const T_Y = [-0.01, 0.12, 0.15, 0.02];

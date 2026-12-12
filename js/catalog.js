@@ -56,3 +56,28 @@ window.TIKADO_CATALOG = [
   {"id": "lingerie-04", "cat": "lingerie", "name": "Ensemble dentelle blanche", "r": 0.759},
   {"id": "lingerie-05", "cat": "lingerie", "name": "Ensemble rouge à rubans", "r": 0.763}
 ];
+
+// Réglages par défaut du site. L'administration (/admin) publie ses changements dans js/site-data.js.
+window.TIKADO_DEFAULTS = {
+  cats: [
+    { id: 'robes',     label: 'Robes',           text: 'Du cocktail à la soirée, des coupes qui te mettent en valeur.', cover: 'robes-46' },
+    { id: 'sacs',      label: 'Sacs',            text: 'Les détails qui font toute la différence.',                      cover: 'sacs-18' },
+    { id: 'ensembles', label: 'Ensembles & bas', text: 'Combinaisons, jupes et ensembles prêts à sortir.',               cover: 'ensembles-03' },
+    { id: 'tops',      label: 'Tops',            text: 'Les hauts qui changent une tenue.',                              cover: 'tops-09' },
+    { id: 'homme',     label: 'Homme',           text: 'T-shirts et polos faciles à porter.',                            cover: 'homme-08' },
+    { id: 'lingerie',  label: 'Lingerie',        text: 'Dentelle délicate, petits prix.',                                cover: 'lingerie-04' },
+  ],
+  ring: ['robes-46', 'sacs-20', 'robes-37', 'homme-02', 'robes-21', 'sacs-18', 'ensembles-03', 'robes-40', 'tops-09', 'robes-03', 'sacs-09', 'robes-28'],
+  tunnel: ['robes-02', 'sacs-02', 'ensembles-17', 'robes-14', 'homme-06', 'robes-53', 'sacs-07', 'tops-04', 'robes-26', 'lingerie-04', 'homme-04', 'robes-05', 'sacs-16', 'tops-06'],
+  layout: { order: ['histoire', 'defile', 'galerie', 'univers', 'boutique', 'engagements'], hidden: [], page: 12, sort: 'mixed' },
+  images: {
+    board: ['assets/boutique.webp', 'assets/histoire-2.webp', 'assets/histoire-3.webp'],
+    eng: ['assets/products/robes-21.webp', 'assets/products/sacs-18.webp', 'assets/products/homme-08.webp'],
+    logo: 'assets/logo.png',
+  },
+  texts: { quoteLabel: 'La philosophie TIKADO', quote: "Le goût n'a pas besoin *d'être un luxe.*" },
+  shop: { name: 'TIKADO', whatsapp: '', phone: '', email: '', instagram: '', facebook: '', tiktok: '', address: '', hours: '',
+          symbol: 'HTG', showPrices: true, noPrice: 'Prix à confirmer', usdRate: 0, showUsd: false, waButton: true, waIntro: 'Bonjour TIKADO, voici ma sélection :' },
+  bar: { on: false, text: '', link: '' },
+  seo: { title: '', desc: '' },
+};

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TIKADO Administration</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<div class="login" id="login">
+  <form class="login-card" data-form="login" autocomplete="on">
+    <img src="../assets/logo.png" alt="TIKADO" width="895" height="193">
+    <p>Administration</p>
+    <label class="fld"><span>E-mail</span><input id="lEmail" name="email" type="email" autocomplete="username" required></label>
+    <label class="fld"><span>Mot de passe <button type="button" class="mini" data-act="showPass">Afficher</button></span><input id="lPass" name="pass" type="password" autocomplete="current-password" required></label>
+    <button class="btn" id="lBtn" type="submit">Se connecter</button>
+    <small id="lMsg" role="alert"></small>
+  </form>
+</div>
+
+<div class="app" id="app" hidden>
+  <aside class="side">
+    <a class="logo" href="../" target="_blank" rel="noopener" title="Ouvrir le site"><img src="../assets/logo.png" alt="TIKADO" width="895" height="193"></a>
+    <nav id="nav" aria-label="Administration"></nav>
+    <div class="side-foot"><span class="state" id="syncState"></span><button class="mini" data-act="lock">Verrouiller</button></div>
+  </aside>
+  <div class="mainc">
+    <header class="top">
+      <button class="burger" data-act="menu" aria-label="Menu"><span></span><span></span></button>
+      <button class="search" data-act="palette"><span>Rechercher ou lancer une action</span><kbd>Ctrl K</kbd></button>
+      <span class="state" id="pubState"></span>
+      <button class="btn ghost" data-act="preview">Aperçu</button>
+      <button class="btn" id="pubBtn" data-act="publish">Publier</button>
+    </header>
+    <main id="view"></main>
+  </div>
+</div>
+
+<dialog class="sheet" id="sheet"></dialog>
+<dialog class="sheet wide" id="picker"></dialog>
+<dialog class="palette" id="palette"><input id="palQ" type="search" placeholder="Rechercher un produit, un client, une commande, une page…" data-in="palQ" autocomplete="off"><div id="palList"></div></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../js/catalog.js"></script>
+<script src="../js/site-data.js"></script>
+<script src="auth.js"></script>
+<script src="core.js"></script>
+<script src="shop.js"></script>
+<script src="crm.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

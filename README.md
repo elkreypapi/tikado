@@ -26,3 +26,12 @@ Univers disponibles : `robes`, `ensembles`, `tops`, `homme`, `sacs`, `lingerie`.
 - Les prix : le site affiche « Prix à confirmer » pour chaque article.
 - La sélection est mémorisée dans le navigateur du visiteur (`localStorage`) ; aucun serveur ne la reçoit pour l'instant.
 - Coordonnées, conditions de vente et livraison dans le pied de page.
+
+## Administration
+
+`/admin` ouvre l'espace d'administration (connexion par e-mail et mot de passe). On y gère les produits, les prix, les images, les textes, l'ordre des parties du site, ainsi que les clients, commandes, tâches, promotions et analyses.
+
+- Les changements du site sont publiés dans `js/site-data.js` (et les images dans `assets/uploads/`) par un commit GitHub ; `js/site.js` les applique au chargement de la page.
+- Publier demande un jeton GitHub « fine-grained » avec le droit *Contents : Read and write* sur ce dépôt, à coller dans Réglages → Connexion GitHub.
+- Les données clients sont chiffrées dans le navigateur (AES-GCM) avant d'être enregistrées sur la branche `admin-data`.
+- `admin/auth.js` ne contient qu'une empreinte du mot de passe, jamais le mot de passe.

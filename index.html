@@ -20,11 +20,11 @@
   <div class="wrap nav-inner">
     <a class="brand" href="#histoire" aria-label="TIKADO — accueil"><img src="assets/logo.png" alt="TIKADO" width="895" height="193"></a>
     <nav class="links" id="links" aria-label="Navigation principale">
-      <a href="#histoire">Histoire</a>
-      <a href="#defile">Défilé</a>
-      <a href="#galerie">Galerie</a>
-      <a href="#univers">Univers</a>
-      <a href="#boutique">Collection</a>
+      <a href="#histoire" data-t="nav1">Histoire</a>
+      <a href="#defile" data-t="nav2">Défilé</a>
+      <a href="#galerie" data-t="nav3">Galerie</a>
+      <a href="#univers" data-t="nav4">Univers</a>
+      <a href="#boutique" data-t="nav5">Collection</a>
     </nav>
     <div class="nav-actions">
       <button class="basket" id="openDrawer" type="button" aria-haspopup="dialog" aria-label="Ouvrir ma sélection"><svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2.5 4h2.6l2.3 11h10.4l2-7.6H6.3"/><circle cx="9" cy="19" r="1.3"/><circle cx="16.6" cy="19" r="1.3"/></svg><b id="cartCount">0</b></button>
@@ -40,13 +40,13 @@
   <div class="h-sticky">
     <div class="wrap h-grid">
       <div class="h-copy">
-        <h2>Une marque qui part <em>de tes envies.</em></h2>
+        <h2 data-t="hTitle">Une marque qui part <em>de tes envies.</em></h2>
         <div class="h-beats" id="hBeats">
-          <p class="h-beat on">Chez TIKADO, nous croyons que chacun mérite de trouver des choses qui lui plaisent, lui sont utiles et correspondent à son budget.</p>
-          <p class="h-beat">Notre ambition : une expérience d'achat plus simple, plus transparente et plus humaine.</p>
-          <p class="h-beat">Parce que les meilleurs produits sont ceux que les gens ont vraiment envie d'acheter.</p>
+          <p class="h-beat on" data-t="beat1">Chez TIKADO, nous croyons que chacun mérite de trouver des choses qui lui plaisent, lui sont utiles et correspondent à son budget.</p>
+          <p class="h-beat" data-t="beat2">Notre ambition : une expérience d'achat plus simple, plus transparente et plus humaine.</p>
+          <p class="h-beat" data-t="beat3">Parce que les meilleurs produits sont ceux que les gens ont vraiment envie d'acheter.</p>
         </div>
-        <a class="tlink" href="#boutique">Découvrir la collection</a>
+        <a class="tlink" href="#boutique" data-t="hLink">Découvrir la collection</a>
       </div>
       <div class="h-board-wrap" id="hWrap">
         <div class="h-board" id="hBoard" role="img" aria-label="La boutique TIKADO, puis des pièces de la collection"></div>
@@ -68,7 +68,7 @@
         <small id="ringCat">—</small>
       </div>
     </div>
-    <p class="hint" aria-hidden="true">Fais défiler ou glisse pour tourner</p>
+    <p class="hint" aria-hidden="true" data-t="ringHint">Fais défiler ou glisse pour tourner</p>
   </div>
 </section>
 
@@ -76,8 +76,8 @@
 <section class="tunnel" id="galerie" aria-label="La galerie TIKADO, une traversée en profondeur">
   <div class="tunnel-sticky">
     <header class="wrap tunnel-head">
-      <h1><span class="mask"><span>Ton style. Tes envies. <em>Ton budget.</em></span></span></h1>
-      <span class="label tunnel-hint">Fais défiler pour avancer</span>
+      <h1><span class="mask"><span data-t="gTitle">Ton style. Tes envies. <em>Ton budget.</em></span></span></h1>
+      <span class="label tunnel-hint" data-t="tunnelHint">Fais défiler pour avancer</span>
     </header>
     <div class="tunnel-stage" id="tunnelStage">
       <div class="tunnel-world" id="tunnelWorld"></div>
@@ -89,7 +89,7 @@
 <section class="section" id="univers">
   <div class="wrap">
     <header class="head">
-      <h2 class="reveal" style="--d:.06s">Toujours une <em>bonne trouvaille.</em></h2>
+      <h2 class="reveal" style="--d:.06s" data-t="uTitle">Toujours une <em>bonne trouvaille.</em></h2>
     </header>
     <div class="index" id="cats"></div>
   </div>
@@ -101,14 +101,14 @@
   <div class="wrap">
     <header class="head head-row">
       <div>
-        <h2 class="reveal" style="--d:.06s">Les pièces <em>à découvrir.</em></h2>
+        <h2 class="reveal" style="--d:.06s" data-t="cTitle">Les pièces <em>à découvrir.</em></h2>
       </div>
       <div class="filters reveal" id="filters" role="group" aria-label="Filtrer par univers" style="--d:.12s"></div>
     </header>
     <div class="products" id="products"></div>
     <div class="more-row">
       <span class="label" id="shownInfo"></span>
-      <button class="btn ghost" id="loadMore" type="button">Voir plus de pièces</button>
+      <button class="btn ghost" id="loadMore" type="button" data-t="moreBtn">Voir plus de pièces</button>
     </div>
   </div>
 </section>
@@ -117,26 +117,26 @@
 <section class="section engagements" id="engagements">
   <div class="wrap eng-grid">
     <div>
-      <h2 class="reveal" style="--d:.06s">Simple, clair et <em>accessible.</em></h2>
+      <h2 class="reveal" style="--d:.06s" data-t="eTitle">Simple, clair et <em>accessible.</em></h2>
       <div class="eng-list reveal" style="--d:.12s" role="group" aria-label="Nos trois engagements">
-        <button class="eng-tab" type="button" data-eng="0" aria-pressed="true"><b>01</b><strong>Des prix transparents</strong></button>
-        <button class="eng-tab" type="button" data-eng="1" aria-pressed="false"><b>02</b><strong>Une sélection réfléchie</strong></button>
-        <button class="eng-tab" type="button" data-eng="2" aria-pressed="false"><b>03</b><strong>Une relation humaine</strong></button>
+        <button class="eng-tab" type="button" data-eng="0" aria-pressed="true"><b>01</b><strong data-t="e1t">Des prix transparents</strong></button>
+        <button class="eng-tab" type="button" data-eng="1" aria-pressed="false"><b>02</b><strong data-t="e2t">Une sélection réfléchie</strong></button>
+        <button class="eng-tab" type="button" data-eng="2" aria-pressed="false"><b>03</b><strong data-t="e3t">Une relation humaine</strong></button>
       </div>
     </div>
     <div class="prism-stage reveal" id="prismStage" style="--d:.1s">
       <div class="prism-tilt" id="prismTilt">
         <div class="prism" id="prism">
           <article class="prism-face" style="--i:0">
-            <div class="pf-text"><b aria-hidden="true">01</b><div><h3>Des prix transparents</h3><p>Un prix lisible dès le départ, sans mauvaise surprise au moment de commander.</p></div></div>
+            <div class="pf-text"><b aria-hidden="true">01</b><div><h3 data-t="e1t">Des prix transparents</h3><p data-t="e1p">Un prix lisible dès le départ, sans mauvaise surprise au moment de commander.</p></div></div>
             <img src="assets/products/robes-21.webp" alt="" loading="lazy">
           </article>
           <article class="prism-face" style="--i:1">
-            <div class="pf-text"><b aria-hidden="true">02</b><div><h3>Une sélection réfléchie</h3><p>Chaque pièce est choisie pour son style et son prix, selon les envies de nos clients.</p></div></div>
+            <div class="pf-text"><b aria-hidden="true">02</b><div><h3 data-t="e2t">Une sélection réfléchie</h3><p data-t="e2p">Chaque pièce est choisie pour son style et son prix, selon les envies de nos clients.</p></div></div>
             <img src="assets/products/sacs-18.webp" alt="" loading="lazy">
           </article>
           <article class="prism-face" style="--i:2">
-            <div class="pf-text"><b aria-hidden="true">03</b><div><h3>Une relation humaine</h3><p>Des informations claires et une vraie personne pour t'accompagner sur ta commande.</p></div></div>
+            <div class="pf-text"><b aria-hidden="true">03</b><div><h3 data-t="e3t">Une relation humaine</h3><p data-t="e3p">Des informations claires et une vraie personne pour t'accompagner sur ta commande.</p></div></div>
             <img src="assets/products/homme-08.webp" alt="" loading="lazy">
           </article>
         </div>
@@ -153,14 +153,14 @@
       <img class="foot-logo" src="assets/logo.png" alt="TIKADO" width="895" height="193" loading="lazy" data-footer-word>
     </div>
     <div class="footgrid">
-      <p>Ton style. Tes envies. Ton budget.<br>Une nouvelle vision du shopping accessible en Haïti.</p>
+      <p data-t="footTag">Ton style. Tes envies. Ton budget.<br>Une nouvelle vision du shopping accessible en Haïti.</p>
       <div>
         <span class="label">Explorer</span>
         <p><a href="#defile">Le défilé</a><br><a href="#galerie">La galerie</a><br><a href="#univers">Les univers</a><br><a href="#boutique">La collection</a></p>
       </div>
       <div>
-        <span class="label">Informations</span>
-        <p>Coordonnées, conditions de vente, politique de retour et modes de livraison seront publiés avant l'ouverture des commandes en ligne.</p>
+        <span class="label" id="footInfoLabel">Informations</span>
+        <p id="footInfo" data-t="footInfo">Coordonnées, conditions de vente, politique de retour et modes de livraison seront publiés avant l'ouverture des commandes en ligne.</p>
       </div>
     </div>
     <div class="foot-bottom"><small>© <span id="year">2026</span> TIKADO</small><a href="#histoire">Retour en haut ↑</a></div>
@@ -175,12 +175,14 @@
     <div class="quick-info">
       <span class="label" id="qCat"></span>
       <h3 id="qName"></h3>
-      <p class="q-price">Prix à confirmer</p>
-      <p>Ajoute cette pièce à ta sélection pour la retrouver facilement et nous la communiquer au moment de commander.</p>
+      <p class="q-price" id="qPrice">Prix à confirmer</p>
+      <p id="qDesc" hidden></p>
+      <p data-t="qNote">Ajoute cette pièce à ta sélection pour la retrouver facilement et nous la communiquer au moment de commander.</p>
       <button class="btn" id="qAdd" type="button">Ajouter à ma sélection</button>
       <ul class="q-list">
-        <li>Tailles et coloris confirmés à la commande</li>
-        <li>Prix communiqué à la confirmation</li>
+        <li id="qSizes" hidden></li>
+        <li data-t="qLine1">Tailles et coloris confirmés à la commande</li>
+        <li data-t="qLine2">Prix communiqué à la confirmation</li>
       </ul>
     </div>
   </div>
@@ -194,7 +196,9 @@
   </div>
   <div class="drawer-list" id="drawerList"></div>
   <div class="drawer-foot">
-    <p>Copie ta sélection pour nous l'envoyer au moment de commander.</p>
+    <p class="d-total" id="selTotal" hidden></p>
+    <p data-t="drawerNote">Copie ta sélection pour nous l'envoyer au moment de commander.</p>
+    <a class="btn" id="waSel" target="_blank" rel="noopener" hidden>Commander sur WhatsApp</a>
     <button class="btn" id="copySel" type="button">Copier ma sélection</button>
     <button class="tlink" id="clearSel" type="button">Tout retirer</button>
   </div>
@@ -203,6 +207,8 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/catalog.js"></script>
+<script src="js/site-data.js"></script>
+<script src="js/site.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
