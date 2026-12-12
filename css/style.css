@@ -204,6 +204,7 @@ p{color:var(--muted);max-width:46ch}
 
 /* ---------- engagements : prisme 3D à trois faces ---------- */
 .engagements{background:var(--sand);overflow:clip}
+#engagements{padding-top:clamp(28px,3vw,44px)}
 .eng-grid{display:grid;grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);gap:clamp(36px,6vw,110px);align-items:center}
 .eng-list{margin-top:clamp(24px,3vw,44px);border-top:1px solid var(--line)}
 .eng-tab{position:relative;display:grid;grid-template-columns:46px 1fr;align-items:baseline;gap:16px;width:100%;text-align:left;padding:clamp(18px,2vw,26px) 0;border-bottom:1px solid var(--line);color:rgba(13,20,17,.36);transition:color .45s}
