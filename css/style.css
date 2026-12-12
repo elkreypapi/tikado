@@ -190,7 +190,7 @@ p{color:var(--muted);max-width:46ch}
 .t-quote{width:min(88vw,980px);text-align:center;font-family:var(--display);font-weight:400;font-size:clamp(38px,6.6vw,112px);line-height:1.04;letter-spacing:-.02em;color:#fff;margin:0}
 .t-quote em{font-style:italic;color:var(--gold)}
 .t-quote small{display:block;font-family:var(--text);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:rgba(255,255,255,.72);margin-bottom:26px}
-.t-frame{position:absolute;left:0;top:0;translate:-50% -50%;width:90vw;height:62svh;border:1px solid rgba(176,147,90,.55);pointer-events:none;will-change:transform,opacity}
+.t-frame{position:absolute;left:0;top:0;translate:-50% -50%;width:92vw;height:68svh;border:1px solid rgba(176,147,90,.55);pointer-events:none;will-change:transform,opacity}
 .tunnel.flat .t-frame{display:none}
 .tunnel.flat{height:auto}
 .tunnel.flat .tunnel-sticky{position:relative;height:auto;padding:calc(var(--nav-h) + 80px) var(--gut) 80px}

@@ -325,7 +325,7 @@
     + `<blockquote class="t-quote"><small>La philosophie TIKADO</small>Le goût n'a pas besoin <em>d'être un luxe.</em></blockquote>`;
   const tItems = $$('.t-item', tunnelWorld), tFrames = $$('.t-frame', tunnelWorld), tQuote = $('.t-quote', tunnelWorld);
   const tState = { cam: 0, x: 0, y: 0, tx: 0, ty: 0, w: 0, h: 0, t0: performance.now(), intro: false, hover: false };
-  const T_Y = [-0.02, 0.09, 0.11, 0.0];
+  const T_Y = [-0.01, 0.12, 0.15, 0.02];
   tunnelWorld.addEventListener('click', e => { const b = e.target.closest('[data-quick]'); if (b) openQuick(b.dataset.quick); });
   if (reduced) tunnel.classList.add('flat');
   else if (canHover) {
@@ -337,7 +337,7 @@
   }
   function sizeTunnel() {
     tState.w = tunnelStage.clientWidth; tState.h = tunnelStage.clientHeight;
-    tunnelWorld.style.setProperty('--tw', Math.round(clamp(Math.min(tState.w * 0.56, tState.h * 0.5), 150, 400)) + 'px');
+    tunnelWorld.style.setProperty('--tw', Math.round(clamp(Math.min(tState.w * 0.72, tState.h * 0.54), 150, 480)) + 'px');
   }
   const fog = z => clamp((z + 3400) / 1700) * clamp((430 - z) / 320);
   function updateTunnel(vh, now) {
