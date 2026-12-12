@@ -456,7 +456,18 @@
     });
     hWrap.addEventListener('pointerleave', () => { hState.tx = hState.ty = 0; });
   }
-  function sizeBoard() { hBoard.style.setProperty('--sr', (hBoard.clientWidth / H_N / (2 * Math.tan(Math.PI / 3))).toFixed(2) + 'px'); }
+  const hCopy = $('.h-copy', histoire);
+  function sizeBoard() {
+    // le panneau occupe toute la hauteur disponible ; l'image est recadrée sur les côtés si besoin
+    const w = hWrap.clientWidth, stacked = innerWidth <= 860;
+    const navH = nav.offsetHeight;
+    const room = innerHeight - navH - (stacked ? hCopy.offsetHeight + 22 + 56 : 44);
+    const h = clamp(room, 200, w * 0.75 * (stacked ? 1.7 : 1.4));
+    const bw = Math.min(w, h * 4 / 3);
+    hBoard.style.width = bw + 'px'; hBoard.style.height = h + 'px';
+    hBoard.style.setProperty('--s', Math.max(1, h / (bw * 0.75)).toFixed(4));
+    hBoard.style.setProperty('--sr', (bw / H_N / (2 * Math.tan(Math.PI / 3))).toFixed(2) + 'px');
+  }
   const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
   function updateBoard(vh, now) {
     const r = histoire.getBoundingClientRect();
