@@ -153,7 +153,7 @@ p{color:var(--muted);max-width:46ch}
 
 /* ---------- univers : index typographique ---------- */
 #univers{padding:clamp(30px,3.4vw,52px) 0 clamp(10px,1.2vw,18px)}
-#boutique{padding-top:clamp(30px,3.4vw,52px)}
+#boutique{padding-top:clamp(30px,3.4vw,52px);padding-bottom:clamp(28px,3vw,44px)}
 #univers .head{margin-bottom:clamp(14px,1.8vw,26px)}
 .index{border-top:1px solid var(--line)}
 .cat{display:grid;grid-template-columns:70px 1fr auto 64px;align-items:center;gap:20px;width:100%;text-align:left;padding:clamp(10px,1.3vw,18px) 0;border-bottom:1px solid var(--line);transition:padding .6s var(--ease),color .4s}
